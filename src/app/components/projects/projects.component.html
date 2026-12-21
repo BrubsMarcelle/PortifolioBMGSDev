@@ -1,0 +1,45 @@
+<section id="projetos" class="projects">
+  <div class="projects__header">
+    <p class="eyebrow projects__eyebrow">{{ projects().eyebrow }}</p>
+    <h2 class="projects__title">{{ projects().title }}</h2>
+  </div>
+  <div class="projects__grid">
+    @for (project of projects().items; track project.title) {
+      <article class="card projects__card">
+        <div
+          data-picture-slot
+          class="projects__media"
+          [style.background]="project.placeholderBg"
+        >
+          @if (project.image; as imageSrc) {
+            <img
+              [src]="imageSrc"
+              [alt]="project.placeholderText"
+              class="projects__img"
+            />
+          } @else {
+            {{ project.placeholderText }}
+          }
+        </div>
+        <div class="projects__body">
+          <h3 class="projects__name">{{ project.title }}</h3>
+          <p class="projects__desc">{{ project.description }}</p>
+          <div class="projects__chips">
+            @for (chip of project.chips; track chip) {
+              <span class="chip">{{ chip }}</span>
+            }
+          </div>
+          <div class="projects__links">
+            <a
+              [href]="project.githubUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="projects__link"
+              >{{ project.githubLabel }}</a
+            >
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

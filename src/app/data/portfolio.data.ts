@@ -268,7 +268,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         description:
           'Planejamento financeiro em monorepo: Angular no front, Python no back e PostgreSQL no Supabase. Tem autenticação, envelopes de gastos, contas recorrentes e dashboards.',
         chips: ['Angular', 'Python', 'Supabase'],
-        githubUrl: 'https://github.com/BrubsMarcelle',
+        githubUrl: 'https://github.com/BrubsMarcelle/PlannerFinanceiro',
         githubLabel: 'Código no GitHub →',
         placeholderText: 'Print do PlannerFinanceiro',
         placeholderBg: '#3A3F7A',
@@ -278,7 +278,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         description:
           'API REST com interface em Angular para gerar, transformar e simular massas de dados em JSON para testes integrados.',
         chips: ['API REST', 'Angular', 'JSON'],
-        githubUrl: 'https://github.com/BrubsMarcelle',
+        githubUrl: 'https://github.com/BrubsMarcelle/api-mockup-data',
         githubLabel: 'Código no GitHub →',
         placeholderText: 'Print do MockUp Data API',
         placeholderBg: '#2E3A5E',

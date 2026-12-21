@@ -1,0 +1,105 @@
+:host {
+  display: block;
+}
+
+.offline {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px 120px;
+}
+
+.offline__banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 56px 48px 140px;
+  background: #2a0f1e;
+  border: 1px solid #ff8fb1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: center;
+}
+
+.offline__scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.offline__panel {
+  position: relative;
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  border-radius: 18px;
+  background: rgba(28, 8, 20, 0.8);
+}
+
+.offline__eyebrow {
+  margin: 0;
+  color: var(--accent);
+}
+
+.offline__title {
+  margin: 0;
+  font: 800 44px/1.05 Unbounded, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.offline__fire {
+  color: var(--coral);
+}
+
+.offline__starter {
+  color: var(--accent);
+}
+
+.offline__desc {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.delay-12 {
+  animation-delay: 1.2s;
+}
+
+.delay-06 {
+  animation-delay: 0.6s;
+}
+
+.delay-20 {
+  animation-delay: 2s;
+}
+
+.delay-16 {
+  animation-delay: 1.6s;
+}
+
+.delay-03 {
+  animation-delay: 0.3s;
+}
+
+.delay-24 {
+  animation-delay: 2.4s;
+}
+
+.delay-07 {
+  animation-delay: 0.7s;
+}
+
+.delay-13 {
+  animation-delay: 1.3s;
+}
+
+.delay-04 {
+  animation-delay: 0.4s;
+}

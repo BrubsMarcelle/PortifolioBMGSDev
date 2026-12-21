@@ -1,0 +1,16 @@
+<section id="trajetoria" class="timeline">
+  <div class="timeline__header">
+    <p class="eyebrow timeline__eyebrow">{{ timeline().eyebrow }}</p>
+    <h2 class="timeline__title">{{ timeline().title }}</h2>
+  </div>
+  <div class="timeline__list">
+    @for (item of timeline().items; track item.period) {
+      <div class="timeline__item">
+        <span aria-hidden="true" class="timeline__dot" [style.background]="item.dotColor"></span>
+        <p class="eyebrow timeline__period" [style.color]="item.dateColor">{{ item.period }}</p>
+        <h3 class="timeline__role">{{ item.role }}</h3>
+        <p class="timeline__desc">{{ item.description }}</p>
+      </div>
+    }
+  </div>
+</section>

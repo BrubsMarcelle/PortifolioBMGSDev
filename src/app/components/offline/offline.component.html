@@ -1,0 +1,83 @@
+<section aria-labelledby="fora" class="offline">
+  <div class="offline__banner">
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 1136 560"
+      preserveAspectRatio="xMidYMid slice"
+      class="offline__scene"
+    >
+      <defs>
+        <linearGradient id="fsSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4A0F2A"></stop>
+          <stop offset=".45" stop-color="#B8345E"></stop>
+          <stop offset=".71" stop-color="#FF8FA8"></stop>
+          <stop offset=".74" stop-color="#FFE3EA"></stop>
+          <stop offset="1" stop-color="#5A1530"></stop>
+        </linearGradient>
+        <radialGradient id="fsGlow" cx=".5" cy=".72" r=".45">
+          <stop offset="0" stop-color="#FFF4F6" stop-opacity=".95"></stop>
+          <stop offset=".35" stop-color="#FFB3C4" stop-opacity=".6"></stop>
+          <stop offset="1" stop-color="#FF5C8A" stop-opacity="0"></stop>
+        </radialGradient>
+        <linearGradient id="fsFloor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFD3DE" stop-opacity=".7"></stop>
+          <stop offset="1" stop-color="#3A0C20" stop-opacity=".95"></stop>
+        </linearGradient>
+      </defs>
+      <rect width="1136" height="560" fill="url(#fsSky)"></rect>
+      <g fill="#FFB8C8" opacity=".35">
+        <ellipse cx="180" cy="150" rx="220" ry="70"></ellipse>
+        <ellipse cx="880" cy="110" rx="260" ry="80"></ellipse>
+        <ellipse cx="560" cy="280" rx="340" ry="90"></ellipse>
+      </g>
+      <rect width="1136" height="560" fill="url(#fsGlow)"></rect>
+      <g
+        class="crackle"
+        fill="none"
+        stroke="#FFF1F5"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M640 0 L610 70 L650 110 L600 190 L640 230 L590 330 L620 400"></path>
+        <path d="M650 110 L720 150 L760 140"></path>
+        <path d="M1136 60 L1040 130 L1070 160 L960 250 L990 290 L880 380"></path>
+        <path d="M0 300 L80 330 L60 360 L170 400"></path>
+      </g>
+      <g fill="#2B0B19" opacity=".9">
+        <path class="drift" d="M160 60 l34 -10 18 28 -20 30 -36 -6z"></path>
+        <path class="drift delay-12" d="M930 70 l52 -16 22 44 -30 34 -50 -14z"></path>
+        <path class="drift delay-06" d="M780 220 l14 -4 8 14 -10 10 -14 -4z"></path>
+        <path class="drift delay-20" d="M380 200 l10 -18 16 6 -2 22 -18 4z"></path>
+        <path class="drift delay-16" d="M1040 300 l26 -8 12 22 -16 18 -26 -6z"></path>
+        <path class="drift delay-03" d="M90 250 l22 6 4 24 -20 10 -14 -18z"></path>
+        <path class="drift delay-24" d="M520 90 l8 -14 12 4 0 16 -14 4z"></path>
+      </g>
+      <g fill="#FFF1F5">
+        <circle class="spark" cx="240" cy="320" r="2.5"></circle>
+        <circle class="spark delay-07" cx="470" cy="260" r="2"></circle>
+        <circle class="spark delay-13" cx="700" cy="300" r="2.5"></circle>
+        <circle class="spark delay-04" cx="900" cy="270" r="2"></circle>
+      </g>
+      <rect y="412" width="1136" height="148" fill="url(#fsFloor)"></rect>
+      <g stroke="#FFF1F5" stroke-opacity=".35" stroke-width="1">
+        <line x1="0" y1="414" x2="1136" y2="414"></line>
+        <line x1="240" y1="440" x2="900" y2="440"></line>
+        <line x1="360" y1="470" x2="780" y2="470"></line>
+        <line x1="460" y1="505" x2="680" y2="505"></line>
+      </g>
+      <g fill="#2B0B19" opacity=".4">
+        <path d="M930 470 l52 16 22 -44 -30 -34 -50 14z"></path>
+        <path d="M160 450 l34 10 18 -28 -20 -30 -36 6z"></path>
+      </g>
+    </svg>
+    <div class="offline__panel">
+      <p class="eyebrow offline__eyebrow">{{ offline().eyebrow }}</p>
+      <h2 id="fora" class="offline__title">
+        {{ offline().titlePrefix }}<span class="offline__fire">{{ offline().titleFire }}</span
+        ><span class="offline__starter">{{ offline().titleStarter }}</span>{{ offline().titleSuffix }}
+      </h2>
+      <p class="offline__desc">{{ offline().description }}</p>
+    </div>
+  </div>
+</section>

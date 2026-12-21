@@ -1,0 +1,35 @@
+<footer id="contato" class="footer">
+  <div class="footer__header">
+    <p class="eyebrow footer__eyebrow">{{ contact().eyebrow }}</p>
+    <h2 class="footer__title">
+      {{ contact().titleBeforeQuestion }}<span class="footer__question">?</span>
+    </h2>
+    <p class="footer__subtitle">{{ contact().subtitle }}</p>
+  </div>
+  <div class="footer__actions">
+    @for (link of contact().links; track link.href) {
+      @if (link.external) {
+        <a
+          class="btn"
+          [class.footer__btn--primary]="link.variant === 'primary'"
+          [class.footer__btn--teal]="link.variant === 'teal'"
+          [class.footer__btn--violet]="link.variant === 'violet'"
+          [href]="link.href"
+          target="_blank"
+          rel="noopener noreferrer"
+          >{{ link.label }}</a
+        >
+      } @else {
+        <a
+          class="btn"
+          [class.footer__btn--primary]="link.variant === 'primary'"
+          [class.footer__btn--teal]="link.variant === 'teal'"
+          [class.footer__btn--violet]="link.variant === 'violet'"
+          [href]="link.href"
+          >{{ link.label }}</a
+        >
+      }
+    }
+  </div>
+  <p class="footer__note">{{ contact().footerNote }}</p>
+</footer>
