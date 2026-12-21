@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+.site-header {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header__logo {
+  font: 800 20px/1 Unbounded, sans-serif;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.site-header__dot {
+  color: var(--accent);
+}
+
+.site-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.site-header__link {
+  color: var(--text);
+  text-decoration: none;
+  padding: 12px 14px;
+  font-size: 15px;
+}

@@ -1,0 +1,54 @@
+:host {
+  display: block;
+}
+
+.skills {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.skills__header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skills__eyebrow {
+  margin: 0;
+  color: var(--teal);
+}
+
+.skills__title {
+  margin: 0;
+  font: 700 34px/1.15 Unbounded, sans-serif;
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.skills__card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-top: 3px solid transparent;
+}
+
+.skills__card-title {
+  margin: 0;
+  font: 700 18px/1.2 Unbounded, sans-serif;
+}
+
+.skills__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

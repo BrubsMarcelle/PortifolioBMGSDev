@@ -1,0 +1,18 @@
+<section id="skills" class="skills">
+  <div class="skills__header">
+    <p class="eyebrow skills__eyebrow">{{ skills().eyebrow }}</p>
+    <h2 class="skills__title">{{ skills().title }}</h2>
+  </div>
+  <div class="skills__grid">
+    @for (category of skills().categories; track category.title) {
+      <div class="card skills__card" [style.border-top-color]="category.borderColor">
+        <h3 class="skills__card-title" [style.color]="category.titleColor">{{ category.title }}</h3>
+        <div class="skills__chips">
+          @for (skill of category.skills; track skill) {
+            <span class="chip">{{ skill }}</span>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</section>

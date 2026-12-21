@@ -1,0 +1,149 @@
+<section id="inicio" class="hero">
+  <div class="hero__content">
+    <p class="eyebrow hero__eyebrow">{{ hero().eyebrow }}</p>
+    <h1 class="hero__title">
+      {{ hero().firstName }}<br />{{ hero().lastName }}<span class="hero__dot">.</span>
+    </h1>
+    <p class="hero__bio">
+      {{ hero().descriptionBefore }}<strong class="hero__highlight">{{ hero().descriptionHighlight }}</strong
+      >{{ hero().descriptionAfter }}
+    </p>
+    <div class="hero__actions">
+      <a class="btn hero__btn-primary" [href]="hero().primaryCta.href">{{ hero().primaryCta.label }}</a>
+      <a class="btn hero__btn-secondary" [href]="hero().secondaryCta.href">{{ hero().secondaryCta.label }}</a>
+    </div>
+    <div class="hero__chips">
+      @for (chip of hero().chips; track chip) {
+        <span class="chip">{{ chip }}</span>
+      }
+    </div>
+  </div>
+  <div class="hero__visual">
+    <svg
+      role="img"
+      [attr.aria-label]="hero().galaxyAriaLabel"
+      viewBox="0 0 440 440"
+      class="hero__galaxy"
+    >
+      <defs>
+        <radialGradient id="heroNebula" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#7E6BA6" stop-opacity=".55"></stop>
+          <stop offset=".55" stop-color="#3A3F7A" stop-opacity=".35"></stop>
+          <stop offset="1" stop-color="#141824" stop-opacity="0"></stop>
+        </radialGradient>
+        <radialGradient id="heroCore" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#F3C56A" stop-opacity=".7"></stop>
+          <stop offset="1" stop-color="#E5A93C" stop-opacity="0"></stop>
+        </radialGradient>
+        <filter id="heroBlur" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="9"></feGaussianBlur>
+        </filter>
+      </defs>
+      <circle cx="220" cy="220" r="220" fill="url(#heroNebula)"></circle>
+      <g filter="url(#heroBlur)" opacity=".55">
+        <ellipse cx="110" cy="320" rx="90" ry="46" fill="#38B2AC" opacity=".45"></ellipse>
+        <ellipse cx="340" cy="110" rx="80" ry="40" fill="#C48B9F" opacity=".5"></ellipse>
+        <ellipse cx="330" cy="330" rx="60" ry="30" fill="#D96B6B" opacity=".35"></ellipse>
+      </g>
+      <g fill="none" stroke-linecap="round" transform="rotate(-18 220 220)">
+        <path
+          d="M220 220 C 270 170, 370 190, 380 260 C 390 330, 300 400, 210 395 C 140 392, 70 350, 55 290"
+          stroke="#B3A4D6"
+          stroke-opacity=".22"
+          stroke-width="26"
+          filter="url(#heroBlur)"
+        ></path>
+        <path
+          d="M220 220 C 170 270, 70 250, 60 180 C 50 110, 140 40, 230 45 C 300 48, 370 90, 385 150"
+          stroke="#B3A4D6"
+          stroke-opacity=".22"
+          stroke-width="26"
+          filter="url(#heroBlur)"
+        ></path>
+        <path
+          d="M220 220 C 270 170, 370 190, 380 260 C 390 330, 300 400, 210 395"
+          stroke="#DDD8CE"
+          stroke-opacity=".35"
+          stroke-width="1.4"
+          stroke-dasharray="1 9"
+        ></path>
+        <path
+          d="M220 220 C 170 270, 70 250, 60 180 C 50 110, 140 40, 230 45"
+          stroke="#DDD8CE"
+          stroke-opacity=".35"
+          stroke-width="1.4"
+          stroke-dasharray="1 9"
+        ></path>
+      </g>
+      <g fill="#DDD8CE">
+        <circle class="tw" cx="40" cy="60" r="1.4"></circle>
+        <circle cx="90" cy="30" r="1"></circle>
+        <circle class="tw delay-06" cx="160" cy="20" r="1.2"></circle>
+        <circle cx="400" cy="40" r="1.3"></circle>
+        <circle class="tw delay-12" cx="420" cy="200" r="1.5"></circle>
+        <circle cx="20" cy="200" r="1"></circle>
+        <circle class="tw delay-03" cx="30" cy="400" r="1.3"></circle>
+        <circle cx="160" cy="420" r="1"></circle>
+        <circle class="tw delay-18" cx="280" cy="425" r="1.4"></circle>
+        <circle cx="425" cy="420" r="1.1"></circle>
+        <circle cx="180" cy="150" r=".9"></circle>
+        <circle cx="275" cy="300" r=".9"></circle>
+        <circle class="tw delay-09" cx="260" cy="130" r="1"></circle>
+        <circle cx="150" cy="280" r=".9"></circle>
+      </g>
+      <path
+        class="tw delay-14"
+        d="M60 150 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"
+        fill="#B3A4D6"
+      ></path>
+      <path
+        class="tw delay-05"
+        d="M390 290 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z"
+        fill="#38B2AC"
+      ></path>
+      <circle cx="220" cy="220" r="90" fill="url(#heroCore)"></circle>
+      <g fill="none" stroke-width="1.2">
+        <ellipse cx="220" cy="220" rx="200" ry="200" stroke="#3A3F7A"></ellipse>
+        <ellipse cx="220" cy="220" rx="150" ry="150" stroke="#3A3F7A" stroke-dasharray="3 7"></ellipse>
+        <ellipse cx="220" cy="220" rx="96" ry="96" stroke="#7E6BA6"></ellipse>
+      </g>
+      <circle cx="220" cy="220" r="44" fill="#E5A93C"></circle>
+      <circle
+        cx="220"
+        cy="220"
+        r="58"
+        fill="none"
+        stroke="#E5A93C"
+        stroke-opacity=".35"
+        stroke-width="10"
+      ></circle>
+      <circle cx="316" cy="220" r="13" fill="#D96B6B"></circle>
+      <circle cx="114" cy="114" r="18" fill="#7E6BA6"></circle>
+      <ellipse
+        cx="114"
+        cy="114"
+        rx="34"
+        ry="9"
+        fill="none"
+        stroke="#C48B9F"
+        stroke-width="2.5"
+        transform="rotate(-24 114 114)"
+      ></ellipse>
+      <circle cx="370" cy="350" r="10" fill="#38B2AC"></circle>
+      <circle cx="388" cy="336" r="3" fill="#DDD8CE"></circle>
+      <circle cx="56" cy="300" r="7" fill="#C55A4A"></circle>
+      <path d="M300 70 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#DDD8CE"></path>
+      <text
+        x="220"
+        y="226"
+        text-anchor="middle"
+        font-family="JetBrains Mono, monospace"
+        font-size="14"
+        font-weight="500"
+        fill="#141824"
+      >
+        &lt;/&gt;
+      </text>
+    </svg>
+  </div>
+</section>

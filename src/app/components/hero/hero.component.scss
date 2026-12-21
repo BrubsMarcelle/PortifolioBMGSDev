@@ -1,0 +1,114 @@
+:host {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 32px 120px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero__content {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.hero__eyebrow {
+  margin: 0;
+  color: var(--teal);
+}
+
+.hero__title {
+  margin: 0;
+  font: 800 clamp(44px, 6vw, 80px) / 1.02 Unbounded, sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.hero__dot {
+  color: var(--accent);
+}
+
+.hero__bio {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.55;
+  color: var(--text);
+  max-width: 560px;
+}
+
+.hero__highlight {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero__btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.hero__btn-secondary {
+  border: 1px solid var(--violet);
+  color: var(--text);
+}
+
+.hero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero__visual {
+  flex: 1 1 380px;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.hero__galaxy {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+}
+
+.delay-06 {
+  animation-delay: 0.6s;
+}
+
+.delay-12 {
+  animation-delay: 1.2s;
+}
+
+.delay-03 {
+  animation-delay: 0.3s;
+}
+
+.delay-18 {
+  animation-delay: 1.8s;
+}
+
+.delay-09 {
+  animation-delay: 0.9s;
+}
+
+.delay-14 {
+  animation-delay: 1.4s;
+}
+
+.delay-05 {
+  animation-delay: 0.5s;
+}

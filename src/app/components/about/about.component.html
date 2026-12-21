@@ -1,0 +1,25 @@
+<section id="sobre" class="about">
+  <div class="card about__card">
+    <div class="about__story">
+      <p class="eyebrow about__eyebrow">{{ about().eyebrow }}</p>
+      <h2 class="about__title">{{ about().title }}</h2>
+      @for (paragraph of about().paragraphs; track paragraph) {
+        <p class="about__paragraph">{{ paragraph }}</p>
+      }
+    </div>
+    <div class="about__metrics">
+      @for (metric of about().metrics; track metric.label) {
+        <div class="about__metric" [class.about__metric--full]="metric.fullWidth">
+          <p
+            class="about__metric-value"
+            [class.about__metric-value--compact]="metric.compactValue"
+            [style.color]="metric.color"
+          >
+            {{ metric.value }}
+          </p>
+          <p class="about__metric-label">{{ metric.label }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

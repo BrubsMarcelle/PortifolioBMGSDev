@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio Bruna Marcelle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141824}
+a{color:#E5A93C}a:hover{color:#F3C56A}
+.chip{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid #3A3F7A;background:#1B2A4A;color:#DDD8CE;font:500 14px/1.2 Inter,sans-serif}
+.card{background:#1B2A4A;border:1px solid #2B3566;border-radius:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px/1 Inter,sans-serif;text-decoration:none}
+.eyebrow{font:500 13px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+.tw{animation:twinkle 2.6s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-10px) rotate(4deg)}}
+.drift{animation:drift 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes crackle{0%,100%{opacity:.5}50%{opacity:1}}
+.crackle{animation:crackle 3.2s ease-in-out infinite}
+@keyframes rise{from{transform:translateY(40px);opacity:.2}to{transform:translateY(-40px);opacity:1}}
+.spark{animation:rise 3s ease-in-out infinite alternate}
+@media (prefers-reduced-motion: reduce){.tw,.drift,.crackle,.spark{animation:none}}
+</style>
+</head>
+<body>
+<div style="background:#141824; color:#DDD8CE; font-family:Inter,sans-serif; min-height:100vh; position:relative; overflow:hidden">
+
+<svg aria-hidden="true" width="100%" height="900" style="position:absolute; top:0; left:0; pointer-events:none">
+<g fill="#DDD8CE">
+<circle class="tw" cx="6%" cy="90" r="1.5"></circle><circle cx="14%" cy="260" r="1"></circle><circle class="tw" cx="22%" cy="60" r="1.2" style="animation-delay:1s"></circle><circle cx="31%" cy="540" r="1"></circle><circle class="tw" cx="44%" cy="140" r="1.6" style="animation-delay:.4s"></circle><circle cx="52%" cy="720" r="1"></circle><circle cx="63%" cy="40" r="1.2"></circle><circle class="tw" cx="71%" cy="610" r="1.4" style="animation-delay:1.6s"></circle><circle cx="83%" cy="110" r="1"></circle><circle class="tw" cx="93%" cy="380" r="1.5" style="animation-delay:.8s"></circle><circle cx="97%" cy="760" r="1"></circle><circle cx="4%" cy="640" r="1.2"></circle>
+</g>
+</svg>
+
+<header style="position:relative; max-width:1200px; margin:0 auto; padding:28px 32px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between">
+<a href="#inicio" style="font:800 20px/1 Unbounded,sans-serif; color:#DDD8CE; text-decoration:none; letter-spacing:-.02em">BMGS<span style="color:#E5A93C">.</span>dev</a>
+<nav aria-label="Seções" style="display:flex; flex-wrap:wrap; gap:4px">
+<a href="#sobre" style="color:#DDD8CE; text-decoration:none; padding:12px 14px; font-size:15px">Sobre</a>
+<a href="#skills" style="color:#DDD8CE; text-decoration:none; padding:12px 14px; font-size:15px">Skills</a>
+<a href="#trajetoria" style="color:#DDD8CE; text-decoration:none; padding:12px 14px; font-size:15px">Trajetória</a>
+<a href="#projetos" style="color:#DDD8CE; text-decoration:none; padding:12px 14px; font-size:15px">Projetos</a>
+<a href="#contato" style="color:#DDD8CE; text-decoration:none; padding:12px 14px; font-size:15px">Contato</a>
+</nav>
+</header>
+
+<section id="inicio" style="position:relative; max-width:1200px; margin:0 auto; padding:72px 32px 120px; display:flex; flex-wrap:wrap; gap:48px; align-items:center">
+<div style="flex:1 1 520px; min-width:0; display:flex; flex-direction:column; gap:28px">
+<p class="eyebrow" style="margin:0; color:#38B2AC">// transmissão recebida de São José dos Campos</p>
+<h1 style="margin:0; font:800 clamp(44px,6vw,80px)/1.02 Unbounded,sans-serif; letter-spacing:-.03em; color:#DDD8CE">Bruna<br>Marcelle<span style="color:#E5A93C">.</span></h1>
+<p style="margin:0; font-size:21px; line-height:1.55; color:#DDD8CE; max-width:560px">Desenvolvedora Full Stack com foco em <strong style="color:#E5A93C; font-weight:600">front-end</strong>. Construo interfaces em Angular, React e TypeScript, com back-end em C#/.NET e Python dando suporte por trás.</p>
+<div style="display:flex; flex-wrap:wrap; gap:12px">
+<a class="btn" href="#projetos" style="background:#E5A93C; color:#141824">Ver projetos</a>
+<a class="btn" href="#contato" style="border:1px solid #7E6BA6; color:#DDD8CE">Vamos conversar</a>
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:8px">
+<span class="chip">Angular</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">C# / .NET</span><span class="chip">Python</span>
+</div>
+</div>
+<div style="flex:1 1 380px; min-width:0; display:flex; justify-content:center">
+<svg role="img" aria-label="Galáxia espiral com nebulosa, estrelas e um sistema planetário com planeta de anéis em tons de dourado, coral, lavanda e aurora" viewBox="0 0 440 440" style="width:100%; max-width:440px; height:auto">
+<defs>
+<radialGradient id="heroNebula" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7E6BA6" stop-opacity=".55"></stop><stop offset=".55" stop-color="#3A3F7A" stop-opacity=".35"></stop><stop offset="1" stop-color="#141824" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="heroCore" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F3C56A" stop-opacity=".7"></stop><stop offset="1" stop-color="#E5A93C" stop-opacity="0"></stop></radialGradient>
+<filter id="heroBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
+</defs>
+<circle cx="220" cy="220" r="220" fill="url(#heroNebula)"></circle>
+<g filter="url(#heroBlur)" opacity=".55">
+<ellipse cx="110" cy="320" rx="90" ry="46" fill="#38B2AC" opacity=".45"></ellipse>
+<ellipse cx="340" cy="110" rx="80" ry="40" fill="#C48B9F" opacity=".5"></ellipse>
+<ellipse cx="330" cy="330" rx="60" ry="30" fill="#D96B6B" opacity=".35"></ellipse>
+</g>
+<g fill="none" stroke-linecap="round" transform="rotate(-18 220 220)">
+<path d="M220 220 C 270 170, 370 190, 380 260 C 390 330, 300 400, 210 395 C 140 392, 70 350, 55 290" stroke="#B3A4D6" stroke-opacity=".22" stroke-width="26" filter="url(#heroBlur)"></path>
+<path d="M220 220 C 170 270, 70 250, 60 180 C 50 110, 140 40, 230 45 C 300 48, 370 90, 385 150" stroke="#B3A4D6" stroke-opacity=".22" stroke-width="26" filter="url(#heroBlur)"></path>
+<path d="M220 220 C 270 170, 370 190, 380 260 C 390 330, 300 400, 210 395" stroke="#DDD8CE" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="1 9"></path>
+<path d="M220 220 C 170 270, 70 250, 60 180 C 50 110, 140 40, 230 45" stroke="#DDD8CE" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="1 9"></path>
+</g>
+<g fill="#DDD8CE">
+<circle class="tw" cx="40" cy="60" r="1.4"></circle><circle cx="90" cy="30" r="1"></circle><circle class="tw" cx="160" cy="20" r="1.2" style="animation-delay:.6s"></circle><circle cx="400" cy="40" r="1.3"></circle><circle class="tw" cx="420" cy="200" r="1.5" style="animation-delay:1.2s"></circle><circle cx="20" cy="200" r="1"></circle><circle class="tw" cx="30" cy="400" r="1.3" style="animation-delay:.3s"></circle><circle cx="160" cy="420" r="1"></circle><circle class="tw" cx="280" cy="425" r="1.4" style="animation-delay:1.8s"></circle><circle cx="425" cy="420" r="1.1"></circle><circle cx="180" cy="150" r=".9"></circle><circle cx="275" cy="300" r=".9"></circle><circle class="tw" cx="260" cy="130" r="1" style="animation-delay:.9s"></circle><circle cx="150" cy="280" r=".9"></circle>
+</g>
+<path class="tw" d="M60 150 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#B3A4D6" style="animation-delay:1.4s"></path>
+<path class="tw" d="M390 290 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z" fill="#38B2AC" style="animation-delay:.5s"></path>
+<circle cx="220" cy="220" r="90" fill="url(#heroCore)"></circle>
+<g fill="none" stroke-width="1.2">
+<ellipse cx="220" cy="220" rx="200" ry="200" stroke="#3A3F7A"></ellipse>
+<ellipse cx="220" cy="220" rx="150" ry="150" stroke="#3A3F7A" stroke-dasharray="3 7"></ellipse>
+<ellipse cx="220" cy="220" rx="96" ry="96" stroke="#7E6BA6"></ellipse>
+</g>
+<circle cx="220" cy="220" r="44" fill="#E5A93C"></circle>
+<circle cx="220" cy="220" r="58" fill="none" stroke="#E5A93C" stroke-opacity=".35" stroke-width="10"></circle>
+<circle cx="316" cy="220" r="13" fill="#D96B6B"></circle>
+<circle cx="114" cy="114" r="18" fill="#7E6BA6"></circle>
+<ellipse cx="114" cy="114" rx="34" ry="9" fill="none" stroke="#C48B9F" stroke-width="2.5" transform="rotate(-24 114 114)"></ellipse>
+<circle cx="370" cy="350" r="10" fill="#38B2AC"></circle>
+<circle cx="388" cy="336" r="3" fill="#DDD8CE"></circle>
+<circle cx="56" cy="300" r="7" fill="#C55A4A"></circle>
+<path d="M300 70 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#DDD8CE"></path>
+<text x="220" y="226" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#141824">&lt;/&gt;</text>
+</svg>
+</div>
+</section>
+
+<section id="sobre" style="position:relative; max-width:1200px; margin:0 auto; padding:0 32px 120px">
+<div class="card" style="padding:48px; display:flex; flex-wrap:wrap; gap:48px">
+<div style="flex:1 1 440px; min-width:0; display:flex; flex-direction:column; gap:18px">
+<p class="eyebrow" style="margin:0; color:#C48B9F">01 · Sobre</p>
+<h2 style="margin:0; font:700 34px/1.15 Unbounded,sans-serif; color:#DDD8CE">Do atendimento ao código, sempre perto de quem usa.</h2>
+<p style="margin:0; font-size:17px; line-height:1.65">Comecei no SAC da DM, onde aprendi como os processos e as regras de negócio funcionam de verdade. Hoje levo essa visão para o desenvolvimento: crio e consumo APIs REST, integro sistemas corporativos e construo telas pensando em quem vai usar.</p>
+<p style="margin:0; font-size:17px; line-height:1.65">Gosto de código limpo, testes, entrega contínua e times ágeis com Scrum e Kanban.</p>
+</div>
+<div style="flex:1 1 300px; min-width:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-content:start">
+<div style="padding:24px; border-radius:16px; background:#141824"><p style="margin:0; font:800 44px/1 Unbounded,sans-serif; color:#E5A93C">4+</p><p style="margin:10px 0 0; font-size:15px; line-height:1.4">anos em desenvolvimento de software</p></div>
+<div style="padding:24px; border-radius:16px; background:#141824"><p style="margin:0; font:800 44px/1 Unbounded,sans-serif; color:#D96B6B">7</p><p style="margin:10px 0 0; font-size:15px; line-height:1.4">anos de trajetória na DM</p></div>
+<div style="padding:24px; border-radius:16px; background:#141824"><p style="margin:0; font:800 44px/1 Unbounded,sans-serif; color:#38B2AC">2</p><p style="margin:10px 0 0; font-size:15px; line-height:1.4">projetos full stack autorais</p></div>
+<div style="padding:24px; border-radius:16px; background:#141824"><p style="margin:0; font:800 30px/1.1 Unbounded,sans-serif; color:#C48B9F">Pós</p><p style="margin:10px 0 0; font-size:15px; line-height:1.4">em Desenvolvimento Full Stack (2026–2027)</p></div>
+<div style="grid-column:1 / -1; padding:24px; border-radius:16px; background:#141824"><p style="margin:0; font:800 30px/1.1 Unbounded,sans-serif; color:#B3A4D6">Graduação</p><p style="margin:10px 0 0; font-size:15px; line-height:1.4">em Ciência da Computação (out/2021 – nov/2025)</p></div>
+</div>
+</div>
+</section>
+
+<section id="skills" style="position:relative; max-width:1200px; margin:0 auto; padding:0 32px 120px; display:flex; flex-direction:column; gap:32px">
+<div style="display:flex; flex-direction:column; gap:14px">
+<p class="eyebrow" style="margin:0; color:#38B2AC">02 · Constelação de skills</p>
+<h2 style="margin:0; font:700 34px/1.15 Unbounded,sans-serif">Cada estrela, uma ferramenta que eu uso.</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px">
+<div class="card" style="padding:28px; display:flex; flex-direction:column; gap:16px; border-top:3px solid #E5A93C"><h3 style="margin:0; font:700 18px/1.2 Unbounded,sans-serif; color:#E5A93C">Front-end</h3><div style="display:flex; flex-wrap:wrap; gap:8px"><span class="chip">Angular</span><span class="chip">React.js</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">HTML5</span><span class="chip">CSS3 / SCSS</span><span class="chip">Design responsivo</span><span class="chip">Figma</span></div></div>
+<div class="card" style="padding:28px; display:flex; flex-direction:column; gap:16px; border-top:3px solid #D96B6B"><h3 style="margin:0; font:700 18px/1.2 Unbounded,sans-serif; color:#D96B6B">Back-end e integrações</h3><div style="display:flex; flex-wrap:wrap; gap:8px"><span class="chip">C#</span><span class="chip">.NET / ASP.NET Core</span><span class="chip">EF Core</span><span class="chip">Python</span><span class="chip">APIs REST</span><span class="chip">JSON</span></div></div>
+<div class="card" style="padding:28px; display:flex; flex-direction:column; gap:16px; border-top:3px solid #38B2AC"><h3 style="margin:0; font:700 18px/1.2 Unbounded,sans-serif; color:#38B2AC">Dados e cloud</h3><div style="display:flex; flex-wrap:wrap; gap:8px"><span class="chip">SQL Server</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">MongoDB</span><span class="chip">Modelagem relacional</span></div></div>
+<div class="card" style="padding:28px; display:flex; flex-direction:column; gap:16px; border-top:3px solid #C48B9F"><h3 style="margin:0; font:700 18px/1.2 Unbounded,sans-serif; color:#C48B9F">Qualidade e times</h3><div style="display:flex; flex-wrap:wrap; gap:8px"><span class="chip">Git / GitHub</span><span class="chip">Azure DevOps</span><span class="chip">Testes</span><span class="chip">Arquitetura limpa</span><span class="chip">Scrum</span><span class="chip">Kanban</span></div></div>
+<div class="card" style="padding:28px; display:flex; flex-direction:column; gap:16px; border-top:3px solid #7E6BA6"><h3 style="margin:0; font:700 18px/1.2 Unbounded,sans-serif; color:#B3A4D6">IA e automação</h3><div style="display:flex; flex-wrap:wrap; gap:8px"><span class="chip">Claude Code</span><span class="chip">Cursor</span><span class="chip">Google Antigravity</span><span class="chip">Zenvia</span><span class="chip">Blip</span><span class="chip">Chatbots</span></div></div>
+</div>
+</section>
+
+<section id="trajetoria" style="position:relative; max-width:1200px; margin:0 auto; padding:0 32px 120px; display:flex; flex-direction:column; gap:32px">
+<div style="display:flex; flex-direction:column; gap:14px">
+<p class="eyebrow" style="margin:0; color:#D96B6B">03 · Trajetória</p>
+<h2 style="margin:0; font:700 34px/1.15 Unbounded,sans-serif">Minha órbita na DM.</h2>
+</div>
+<div style="display:flex; flex-direction:column; gap:0; border-left:2px solid #3A3F7A; margin-left:8px">
+<div style="position:relative; padding:0 0 40px 36px"><span aria-hidden="true" style="position:absolute; left:-10px; top:4px; width:18px; height:18px; border-radius:50%; background:#E5A93C"></span><p class="eyebrow" style="margin:0; color:#E5A93C">fev/2025 – dez/2026</p><h3 style="margin:10px 0 8px; font:700 22px/1.25 Unbounded,sans-serif">Desenvolvedora de Software I</h3><p style="margin:0; font-size:16px; line-height:1.65; max-width:820px">Aplicações full stack com C#/.NET e Python no back-end e Angular/React no front. Criei APIs REST entre sistemas corporativos, arquitetei o portal web do SAC e construí o chatbot de atendimento com Zenvia e Blip.</p></div>
+<div style="position:relative; padding:0 0 40px 36px"><span aria-hidden="true" style="position:absolute; left:-10px; top:4px; width:18px; height:18px; border-radius:50%; background:#D96B6B"></span><p class="eyebrow" style="margin:0; color:#D96B6B">abr/2022 – fev/2025</p><h3 style="margin:10px 0 8px; font:700 22px/1.25 Unbounded,sans-serif">Assistente de Desenvolvimento I</h3><p style="margin:0; font-size:16px; line-height:1.65; max-width:820px">Back-end em C# com EF Core e SQL Server, interfaces responsivas com React e Angular, testes, correção de bugs e documentação técnica.</p></div>
+<div style="position:relative; padding:0 0 0 36px"><span aria-hidden="true" style="position:absolute; left:-10px; top:4px; width:18px; height:18px; border-radius:50%; background:#7E6BA6"></span><p class="eyebrow" style="margin:0; color:#B3A4D6">mai/2019 – abr/2022</p><h3 style="margin:10px 0 8px; font:700 22px/1.25 Unbounded,sans-serif">Consultora de Atendimento I e II (SAC)</h3><p style="margin:0; font-size:16px; line-height:1.65; max-width:820px">Atendimento multicanal e demandas complexas. Foi aqui que ganhei a visão dos fluxos de negócio que hoje uso no código.</p></div>
+</div>
+</section>
+
+<section id="projetos" style="position:relative; max-width:1200px; margin:0 auto; padding:0 32px 120px; display:flex; flex-direction:column; gap:32px">
+<div style="display:flex; flex-direction:column; gap:14px">
+<p class="eyebrow" style="margin:0; color:#E5A93C">04 · Projetos</p>
+<h2 style="margin:0; font:700 34px/1.15 Unbounded,sans-serif">Missões lançadas.</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:24px">
+<article class="card" style="overflow:hidden; display:flex; flex-direction:column">
+<div data-picture-slot style="width:100%; aspect-ratio:16 / 9; background:#3A3F7A; color:#DDD8CE; display:flex; align-items:center; justify-content:center; font-size:14px">Print do PlannerFinanceiro</div>
+<div style="padding:28px; display:flex; flex-direction:column; gap:14px">
+<h3 style="margin:0; font:700 22px/1.25 Unbounded,sans-serif">PlannerFinanceiro</h3>
+<p style="margin:0; font-size:16px; line-height:1.6">Planejamento financeiro em monorepo: Angular no front, Python no back e PostgreSQL no Supabase. Tem autenticação, envelopes de gastos, contas recorrentes e dashboards.</p>
+<div style="display:flex; flex-wrap:wrap; gap:8px"><span class="chip">Angular</span><span class="chip">Python</span><span class="chip">Supabase</span></div>
+<div style="display:flex; gap:20px; padding-top:6px"><a href="https://github.com/BrubsMarcelle" style="font-weight:600; padding:12px 0">Código no GitHub →</a></div>
+</div>
+</article>
+<article class="card" style="overflow:hidden; display:flex; flex-direction:column">
+<div data-picture-slot style="width:100%; aspect-ratio:16 / 9; background:#2E3A5E; color:#DDD8CE; display:flex; align-items:center; justify-content:center; font-size:14px">Print do MockUp Data API</div>
+<div style="padding:28px; display:flex; flex-direction:column; gap:14px">
+<h3 style="margin:0; font:700 22px/1.25 Unbounded,sans-serif">MockUp Data API</h3>
+<p style="margin:0; font-size:16px; line-height:1.6">API REST com interface em Angular para gerar, transformar e simular massas de dados em JSON para testes integrados.</p>
+<div style="display:flex; flex-wrap:wrap; gap:8px"><span class="chip">API REST</span><span class="chip">Angular</span><span class="chip">JSON</span></div>
+<div style="display:flex; gap:20px; padding-top:6px"><a href="https://github.com/BrubsMarcelle" style="font-weight:600; padding:12px 0">Código no GitHub →</a></div>
+</div>
+</article>
+</div>
+</section>
+
+<section aria-labelledby="fora" style="position:relative; max-width:1200px; margin:0 auto; padding:0 32px 120px">
+<div style="position:relative; overflow:hidden; border-radius:24px; padding:56px 48px 140px; background:#2A0F1E; border:1px solid #FF8FB1; display:flex; flex-wrap:wrap; gap:32px; align-items:center">
+<svg aria-hidden="true" viewBox="0 0 1136 560" preserveAspectRatio="xMidYMid slice" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none">
+<defs>
+<linearGradient id="fsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A0F2A"></stop><stop offset=".45" stop-color="#B8345E"></stop><stop offset=".71" stop-color="#FF8FA8"></stop><stop offset=".74" stop-color="#FFE3EA"></stop><stop offset="1" stop-color="#5A1530"></stop></linearGradient>
+<radialGradient id="fsGlow" cx=".5" cy=".72" r=".45"><stop offset="0" stop-color="#FFF4F6" stop-opacity=".95"></stop><stop offset=".35" stop-color="#FFB3C4" stop-opacity=".6"></stop><stop offset="1" stop-color="#FF5C8A" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="fsFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD3DE" stop-opacity=".7"></stop><stop offset="1" stop-color="#3A0C20" stop-opacity=".95"></stop></linearGradient>
+</defs>
+<rect width="1136" height="560" fill="url(#fsSky)"></rect>
+<g fill="#FFB8C8" opacity=".35"><ellipse cx="180" cy="150" rx="220" ry="70"></ellipse><ellipse cx="880" cy="110" rx="260" ry="80"></ellipse><ellipse cx="560" cy="280" rx="340" ry="90"></ellipse></g>
+<rect width="1136" height="560" fill="url(#fsGlow)"></rect>
+<g class="crackle" fill="none" stroke="#FFF1F5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M640 0 L610 70 L650 110 L600 190 L640 230 L590 330 L620 400"></path>
+<path d="M650 110 L720 150 L760 140"></path>
+<path d="M1136 60 L1040 130 L1070 160 L960 250 L990 290 L880 380"></path>
+<path d="M0 300 L80 330 L60 360 L170 400"></path>
+</g>
+<g fill="#2B0B19" opacity=".9">
+<path class="drift" d="M160 60 l34 -10 18 28 -20 30 -36 -6z"></path>
+<path class="drift" style="animation-delay:1.2s" d="M930 70 l52 -16 22 44 -30 34 -50 -14z"></path>
+<path class="drift" style="animation-delay:.6s" d="M780 220 l14 -4 8 14 -10 10 -14 -4z"></path>
+<path class="drift" style="animation-delay:2s" d="M380 200 l10 -18 16 6 -2 22 -18 4z"></path>
+<path class="drift" style="animation-delay:1.6s" d="M1040 300 l26 -8 12 22 -16 18 -26 -6z"></path>
+<path class="drift" style="animation-delay:.3s" d="M90 250 l22 6 4 24 -20 10 -14 -18z"></path>
+<path class="drift" style="animation-delay:2.4s" d="M520 90 l8 -14 12 4 0 16 -14 4z"></path>
+</g>
+<g fill="#FFF1F5">
+<circle class="spark" cx="240" cy="320" r="2.5"></circle><circle class="spark" cx="470" cy="260" r="2" style="animation-delay:.7s"></circle><circle class="spark" cx="700" cy="300" r="2.5" style="animation-delay:1.3s"></circle><circle class="spark" cx="900" cy="270" r="2" style="animation-delay:.4s"></circle>
+</g>
+<rect y="412" width="1136" height="148" fill="url(#fsFloor)"></rect>
+<g stroke="#FFF1F5" stroke-opacity=".35" stroke-width="1"><line x1="0" y1="414" x2="1136" y2="414"></line><line x1="240" y1="440" x2="900" y2="440"></line><line x1="360" y1="470" x2="780" y2="470"></line><line x1="460" y1="505" x2="680" y2="505"></line></g>
+<g fill="#2B0B19" opacity=".4"><path d="M930 470 l52 16 22 -44 -30 -34 -50 14z"></path><path d="M160 450 l34 10 18 -28 -20 -30 -36 6z"></path></g>
+</svg>
+<div style="position:relative; flex:1 1 420px; min-width:0; display:flex; flex-direction:column; gap:16px; padding:28px; border-radius:18px; background:rgba(28,8,20,.8)">
+<p class="eyebrow" style="margin:0; color:#E5A93C">05 · Fora do código</p>
+<h2 id="fora" style="margin:0; font:800 44px/1.05 Unbounded,sans-serif; text-transform:uppercase; letter-spacing:-.01em">Modo <span style="color:#D96B6B">fire</span><span style="color:#E5A93C">starter</span>: ligado.</h2>
+<p style="margin:0; font-size:17px; line-height:1.65">Sou fissurada pelo universo, vivo com K/DA no fone e passo as noites jogando ARAM, ARAM Desordem e TFT.</p>
+</div>
+</div>
+</section>
+
+<footer id="contato" style="position:relative; max-width:1200px; margin:0 auto; padding:0 32px 80px; display:flex; flex-direction:column; gap:32px">
+<div style="display:flex; flex-direction:column; gap:14px">
+<p class="eyebrow" style="margin:0; color:#38B2AC">06 · Contato</p>
+<h2 style="margin:0; font:800 clamp(34px,4.5vw,56px)/1.05 Unbounded,sans-serif; max-width:820px">Bora construir algo que brilhe<span style="color:#E5A93C">?</span></h2>
+<p style="margin:0; font-size:17px; line-height:1.6">Prefiro contato por WhatsApp ou e-mail.</p>
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:12px">
+<a class="btn" href="mailto:brubsmarcelle2022@gmail.com" style="background:#E5A93C; color:#141824">brubsmarcelle2022@gmail.com</a>
+<a class="btn" href="https://wa.me/5511965889796" style="border:1px solid #38B2AC; color:#DDD8CE">WhatsApp</a>
+<a class="btn" href="https://www.linkedin.com/in/bruna-marcelle-gregorio-silva-900b72224/" style="border:1px solid #7E6BA6; color:#DDD8CE">LinkedIn</a>
+<a class="btn" href="https://github.com/BrubsMarcelle" style="border:1px solid #7E6BA6; color:#DDD8CE">GitHub</a>
+</div>
+<p style="margin:24px 0 0; padding-top:24px; border-top:1px solid #2B3566; font:400 13px/1.5 'JetBrains Mono',monospace; color:#A9A49A">Feito com Angular, café e poeira de estrelas · São José dos Campos, SP</p>
+</footer>
+
+</div>
+</body>
+</html>

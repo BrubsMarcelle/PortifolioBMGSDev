@@ -1,0 +1,133 @@
+:root {
+  --bg: #141824;
+  --surface: #1B2A4A;
+  --border: #2B3566;
+  --line: #3A3F7A;
+  --text: #DDD8CE;
+  --muted: #A9A49A;
+  --accent: #E5A93C;
+  --accent-hover: #F3C56A;
+  --coral: #D96B6B;
+  --teal: #38B2AC;
+  --rose: #C48B9F;
+  --violet: #7E6BA6;
+  --lavender: #B3A4D6;
+  --rust: #C55A4A;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+a {
+  color: var(--accent);
+
+  &:hover {
+    color: var(--accent-hover);
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: 500 14px/1.2 Inter, sans-serif;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font: 600 15px/1 Inter, sans-serif;
+  text-decoration: none;
+}
+
+.eyebrow {
+  font: 500 13px/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.tw {
+  animation: twinkle 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+.drift {
+  animation: drift 5s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes crackle {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.crackle {
+  animation: crackle 3.2s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0.2;
+  }
+  to {
+    transform: translateY(-40px);
+    opacity: 1;
+  }
+}
+
+.spark {
+  animation: rise 3s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw,
+  .drift,
+  .crackle,
+  .spark {
+    animation: none;
+  }
+}

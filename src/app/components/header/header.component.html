@@ -1,0 +1,10 @@
+<header class="site-header">
+  <a [href]="header().logoHref" class="site-header__logo"
+    >{{ header().logoPrefix }}<span class="site-header__dot">.</span>{{ header().logoSuffix }}</a
+  >
+  <nav [attr.aria-label]="header().navAriaLabel" class="site-header__nav">
+    @for (item of header().navItems; track item.href) {
+      <a [href]="item.href" class="site-header__link">{{ item.label }}</a>
+    }
+  </nav>
+</header>
