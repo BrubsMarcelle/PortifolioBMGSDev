@@ -8,6 +8,11 @@
 - Veio do atendimento ao cliente (SAC) e levou para o desenvolvimento a visão de processos e regras de negócio. Cria e consome APIs REST, integra sistemas corporativos e constrói telas pensando em quem vai usar.
 - Gosta de código limpo, testes, entrega contínua e times ágeis com Scrum e Kanban.
 
+## Perfil para vagas
+- Inglês: básico.
+- Modalidade: prefere trabalho remoto.
+- PCD: é pessoa com TEA (transtorno do espectro autista) e pode concorrer a vagas PCD, além das vagas de ampla concorrência.
+
 ## Números
 - 4+ anos em desenvolvimento de software.
 - 7 anos de trajetória na DM (empresa onde começou no SAC e virou desenvolvedora).
@@ -35,16 +40,47 @@ Atendimento multicanal e demandas complexas. Foi onde ganhou a visão dos fluxos
 - IA e automação: Claude Code, Cursor, Google Antigravity, Zenvia, Blip, chatbots.
 
 ## Projetos
-### PlannerFinanceiro
+Perfil no GitHub com todos os repositórios: https://github.com/BrubsMarcelle
+
+### Destaques
+#### Este portfólio (PortifolioBMGSDev)
+Portfólio pessoal em Angular. O assistente que responde perguntas sobre a Bruna roda numa API em Python (FastAPI) que chama um modelo de IA, com validação de entrada e limite de requisições.
+Código: https://github.com/BrubsMarcelle/PortifolioBMGSDev
+
+#### Squad Atendimentos — Treinamento Cognitivo (back-end) e Cognitivo Treinamento Frontend
+Sistema de gamificação de check-ins diários para engajar uma equipe, com pontuação (bônus para o primeiro check-in do dia e para sequências de dias) e ranking semanal.
+- Back-end: Python com FastAPI, MongoDB (Motor), autenticação JWT, API REST documentada com Swagger, Docker/Docker Compose e Nginx.
+- Front-end: Angular 20 com TypeScript, RxJS e SCSS; login, cadastro e redefinição de senha, check-in com validação de fim de semana, ranking semanal e integração com a API (com fallback para dados mock); roda em Docker.
+Código: https://github.com/BrubsMarcelle/squad-atendimentos-treinamento-cognitivo e https://github.com/BrubsMarcelle/cognitivo-treinamento-frontend
+
+#### design-system-bmgsdev
+Design system próprio em Angular/TypeScript, com uma página de vitrine e componentes reutilizáveis como botão, modal, alerta, badge, checkbox, radio, select, dropdown, slider, upload, paginação, barra de progresso, avaliação e estado vazio.
+Código: https://github.com/BrubsMarcelle/design-system-bmgsdev
+
+#### portfolio (microfrontend)
+Microfrontend em Angular 18 configurado com single-spa (single-spa-angular, módulo ESM).
+Código: https://github.com/BrubsMarcelle/portfolio
+
+#### Assistente de Meta para Jogos (NLW da Rocketseat)
+Aplicação em HTML, CSS e JavaScript que usa a API do Google Gemini para dar dicas e estratégias de jogos (League of Legends, Valorant, Elden Ring e outros), com prompts específicos por jogo, renderização de Markdown e tratamento de erros como limite de requisições.
+Código: https://github.com/BrubsMarcelle/NLW
+
+#### To-Do List API
+API de lista de tarefas em Python com FastAPI, SQLAlchemy e PostgreSQL no Supabase, com Docker.
+Código: https://github.com/BrubsMarcelle/to-do-list
+
+#### PlannerFinanceiro
 Planejamento financeiro em monorepo: Angular no front, Python no back e PostgreSQL no Supabase. Tem autenticação, envelopes de gastos, contas recorrentes e dashboards.
-Código: https://github.com/BrubsMarcelle/PlannerFinanceiro
 
-### MockUp Data API
+#### MockUp Data API
 API REST com interface em Angular para gerar, transformar e simular massas de dados em JSON para testes integrados.
-Código: https://github.com/BrubsMarcelle/api-mockup-data
 
-### Este portfólio
-Feito em Angular. O assistente que responde perguntas sobre a Bruna roda numa função em Python (FastAPI) que chama um modelo de IA.
+### Estudos
+- CleanArchMvc: estudo de Clean Architecture com ASP.NET Core MVC e C# (camadas Domain, Application, Infra.Data, Infra.IoC e WebUI; EF Core, injeção de dependência, CQRS e testes de domínio). https://github.com/BrubsMarcelle/CleanArchMvc
+- Livraria: estudos de Blazor com .NET 8, em camadas (Domain, Application, Infrastructure, CrossCutting). https://github.com/BrubsMarcelle/Livraria
+- typescriptAulas: exercícios do bootcamp TypeScript Fullstack Developer da DIO. https://github.com/BrubsMarcelle/typescriptAulas
+- DesafioFlutterCod: primeiro código em Flutter, no bootcamp de Android com Flutter da DIO com o Santander. https://github.com/BrubsMarcelle/DesafioFlutterCod
+- api-estudos-neurodivergentes-programacao: repositório iniciado para uma API voltada a estudos de programação para pessoas neurodivergentes (ainda no começo).
 
 ## Fora do código
 Fissurada pelo universo, ouve K/DA e joga ARAM, ARAM Desordem e TFT (League of Legends).
