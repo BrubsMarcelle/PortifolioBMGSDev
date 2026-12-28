@@ -1,5 +1,6 @@
 /**
  * Conhecimento do assistente do portfólio (sem IA).
+ * Quem responde é a Layka, a shih tzu da Bruna, falando da "humana" dela.
  *
  * Para mudar uma resposta, edite o texto em `ASSISTANT_TOPICS`.
  * Para o assistente reconhecer uma pergunta nova, acrescente palavras em `keywords`
@@ -31,26 +32,50 @@ export const ASSISTANT_CONTACT =
   'WhatsApp: (11) 96588-9796';
 
 export const ASSISTANT_GREETING =
-  'Oi! Eu respondo perguntas sobre a carreira, as skills e os projetos da Bruna. ' +
-  'Se quiser saber se ela combina com uma vaga, pode colar a descrição aqui.';
+  'Au au! Eu sou a Layka, a shih tzu da Bruna e assistente oficial deste portfólio. ' +
+  'Pode me perguntar sobre a carreira, as skills e os projetos da minha humana. ' +
+  'Se quiser saber se ela combina com uma vaga, cole a descrição aqui que eu dou uma farejada.';
 
 export const ASSISTANT_FALLBACK =
-  'Não tenho essa informação aqui. Para isso, o melhor é falar direto com ela:\n' +
+  'Essa eu não sei responder (sou só uma shih tzu!). Melhor falar direto com a Bruna:\n' +
   ASSISTANT_CONTACT;
 
+/** Perguntas prontas. Depois de cada resposta, o chat mostra as que ainda não foram feitas. */
 export const ASSISTANT_SUGGESTIONS = [
   'Quais tecnologias ela usa no dia a dia?',
+  'Qual projeto ela mais se orgulha?',
   'Conta sobre o sistema de check-in gamificado.',
   'Ela serve para uma vaga de Angular pleno?',
+  'Qual a formação dela?',
+  'Ela trabalha remoto?',
   'Como posso falar com ela?',
 ];
 
 export const ASSISTANT_TOPICS: AssistantTopic[] = [
   {
+    id: 'layka',
+    keywords: [
+      'layka',
+      'quem e voce',
+      'quem e vc',
+      'cachorro',
+      'cachorra',
+      'cachorrinha',
+      'shih tzu',
+      'shitzu',
+      'pet',
+      'robo',
+      'bot',
+    ],
+    answer:
+      'Eu sou a Layka, a shih tzu da Bruna! Fico ao lado dela enquanto ela programa e hoje também cuido deste chat. ' +
+      'Não sou uma IA: as minhas respostas foram escritas a partir do currículo dela.',
+  },
+  {
     id: 'saudacao',
     keywords: ['oi', 'ola', 'bom dia', 'boa tarde', 'boa noite', 'hello', 'hi'],
     answer:
-      'Oi! Pode perguntar sobre tecnologias, experiência, formação, projetos ou contato. ' +
+      'Oi! Pode me perguntar sobre tecnologias, experiência, formação, projetos ou contato da Bruna. ' +
       'Também dá para colar a descrição de uma vaga que eu comparo com o currículo dela.',
   },
   {
@@ -70,8 +95,8 @@ export const ASSISTANT_TOPICS: AssistantTopic[] = [
       'frameworks',
     ],
     answer:
-      'No dia a dia ela trabalha com Angular e TypeScript no front-end, e Python (FastAPI) e C#/.NET no back-end. ' +
-      'Também tem experiência com React, RxJS, SQL Server, PostgreSQL, MongoDB, Supabase, Git, Azure DevOps e Docker, ' +
+      'No dia a dia a minha humana trabalha com Angular e TypeScript no front-end, e Python (FastAPI) e C#/.NET no back-end. ' +
+      'Ela também tem experiência com React, RxJS, SQL Server, PostgreSQL, MongoDB, Supabase, Git, Azure DevOps e Docker, ' +
       'além de microfrontends com single-spa.',
   },
   {
@@ -89,9 +114,9 @@ export const ASSISTANT_TOPICS: AssistantTopic[] = [
       'historico',
     ],
     answer:
-      'São mais de 4 anos em desenvolvimento, dentro de 7 anos na DM (mai/2019 a dez/2026), uma empresa do ramo financeiro. ' +
+      'A Bruna tem mais de 4 anos em desenvolvimento, dentro de 7 anos na DM (mai/2019 a dez/2026), uma empresa do ramo financeiro. ' +
       'Ela começou no atendimento ao cliente (SAC), virou assistente de desenvolvimento em 2022 ' +
-      'e desenvolvedora (Desenvolvedora de Software I) em 2025.',
+      'e desenvolvedora (Desenvolvedora de Software I) em 2025. Eu acompanhei tudo de pertinho!',
   },
   {
     id: 'backoffice',
@@ -103,13 +128,14 @@ export const ASSISTANT_TOPICS: AssistantTopic[] = [
       'destaque',
       'conquista',
       'principal entrega',
+      'mais se orgulha',
       'bff',
       'tma',
     ],
     answer:
-      'O destaque é o backoffice do atendimento. Ela percebeu que os atendentes consultavam uma aplicação legada lenta ' +
+      'O que ela mais se orgulha é o backoffice do atendimento. A Bruna percebeu que os atendentes consultavam uma aplicação legada lenta ' +
       'e ainda precisavam de uma segunda plataforma, o que deixava o tempo médio de atendimento (TMA) alto, ' +
-      'e propôs unificar tudo numa tela só. Participou desde o início: refinamentos, acompanhamento de UX, ' +
+      'e propôs unificar tudo numa tela só. Ela participou desde o início: refinamentos, acompanhamento de UX, ' +
       'front-end em Angular e integração com o BFF em Python (FastAPI), numa arquitetura de microsserviços ' +
       'com microfrontends em single-spa.',
   },
@@ -127,31 +153,40 @@ export const ASSISTANT_TOPICS: AssistantTopic[] = [
     ],
     answer:
       'É um sistema de check-ins diários para engajar uma equipe: pontos por check-in, bônus por sequência de dias ' +
-      'e ranking semanal. O back-end é em Python com FastAPI, MongoDB, autenticação JWT, Swagger e Docker; ' +
-      'o front-end é em Angular com TypeScript e RxJS.\n' +
+      'e ranking semanal (eu queria um ranking de petiscos, mas tudo bem). O back-end é em Python com FastAPI, MongoDB, ' +
+      'autenticação JWT, Swagger e Docker; o front-end é em Angular com TypeScript e RxJS.\n' +
       'github.com/BrubsMarcelle/squad-atendimentos-treinamento-cognitivo',
   },
   {
     id: 'design-system',
     keywords: ['design system', 'designsystem', 'componentes'],
     answer:
-      'É o design system dela em Angular, com componentes reutilizáveis (botão, modal, alerta, select, dropdown, ' +
+      'É o design system da Bruna em Angular, com componentes reutilizáveis (botão, modal, alerta, select, dropdown, ' +
       'slider, upload, paginação e outros) e uma página de vitrine.\n' +
       'github.com/BrubsMarcelle/design-system-bmgsdev',
   },
   {
     id: 'portfolio',
-    keywords: ['portfolio', 'este site', 'esse site', 'site', 'assistente', 'chatbot', 'chat'],
+    keywords: [
+      'portfolio',
+      'este site',
+      'esse site',
+      'site',
+      'assistente',
+      'chatbot',
+      'chat',
+      'ia',
+    ],
     answer:
-      'Este portfólio é feito em Angular e roda numa VPS com Docker e Coolify. ' +
-      'Este assistente não usa IA: as respostas foram escritas a partir do currículo dela, ' +
-      'e a comparação com vagas é feita pelas tecnologias citadas no texto.',
+      'Este portfólio é feito em Angular e roda numa VPS com Docker e Coolify, tudo configurado pela Bruna. ' +
+      'E eu não sou uma IA: sou a Layka, e as minhas respostas foram escritas a partir do currículo dela. ' +
+      'A comparação com vagas é feita pelas tecnologias citadas no texto.',
   },
   {
     id: 'projetos',
     keywords: ['projeto', 'projetos', 'github', 'repositorio', 'portifolio', 'codigo'],
     answer:
-      'Projetos em destaque:\n' +
+      'Os projetos em destaque da minha humana:\n' +
       '• Sistema de check-in gamificado (FastAPI, MongoDB, Angular)\n' +
       '• design-system-bmgsdev (Angular)\n' +
       '• API de estudos para pessoas neurodivergentes (em construção)\n' +
@@ -172,13 +207,14 @@ export const ASSISTANT_TOPICS: AssistantTopic[] = [
       'curso',
     ],
     answer:
-      'Ela é formada em Ciência da Computação (out/2021 a nov/2025) e está fazendo pós-graduação em ' +
+      'A Bruna é formada em Ciência da Computação (out/2021 a nov/2025) e está fazendo pós-graduação em ' +
       'Desenvolvimento Full Stack (jan/2026 a jan/2027), ambas na Descomplica Faculdade Digital.',
   },
   {
     id: 'ingles',
     keywords: ['ingles', 'english', 'idioma', 'idiomas', 'lingua'],
-    answer: 'Português nativo e inglês básico, em estudo.',
+    answer:
+      'Português nativo e inglês básico, em estudo. (Eu só entendo "senta" e "petisco", em qualquer idioma.)',
   },
   {
     id: 'modalidade',
@@ -194,7 +230,8 @@ export const ASSISTANT_TOPICS: AssistantTopic[] = [
       'cidade',
       'mora',
     ],
-    answer: 'Ela mora em São José dos Campos (SP) e prefere trabalho remoto.',
+    answer:
+      'A Bruna mora em São José dos Campos (SP) e prefere trabalho remoto. Eu aprovo: assim ela fica pertinho de mim.',
   },
   {
     id: 'pcd',
@@ -209,7 +246,7 @@ export const ASSISTANT_TOPICS: AssistantTopic[] = [
       'inclusao',
     ],
     answer:
-      'Sim, ela é pessoa com TEA e pode concorrer a vagas PCD, além das vagas de ampla concorrência.',
+      'Sim, a Bruna é pessoa com TEA e pode concorrer a vagas PCD, além das vagas de ampla concorrência.',
   },
   {
     id: 'disponibilidade',
@@ -225,7 +262,7 @@ export const ASSISTANT_TOPICS: AssistantTopic[] = [
       'oportunidades',
     ],
     answer:
-      'Ela saiu da DM em dezembro de 2026 e está disponível para novas oportunidades. ' +
+      'A Bruna saiu da DM em dezembro de 2026 e está disponível para novas oportunidades. ' +
       'Para conversar sobre uma vaga:\n' +
       ASSISTANT_CONTACT,
   },
@@ -233,14 +270,14 @@ export const ASSISTANT_TOPICS: AssistantTopic[] = [
     id: 'nivel',
     keywords: ['nivel', 'senioridade', 'junior', 'jr', 'pleno', 'senior'],
     answer:
-      'Hoje ela é desenvolvedora júnior (último cargo: Desenvolvedora de Software I), com mais de 4 anos em desenvolvimento. ' +
+      'Hoje a Bruna é desenvolvedora júnior (último cargo: Desenvolvedora de Software I), com mais de 4 anos em desenvolvimento. ' +
       'Se quiser, cole a descrição da vaga que eu comparo com o currículo dela.',
   },
   {
     id: 'curriculo',
     keywords: ['curriculo', 'cv', 'pdf', 'resume'],
     answer:
-      'O currículo em PDF está no botão "Baixar currículo", no topo e na parte de contato desta página.',
+      'O currículo da Bruna em PDF está no botão "Baixar currículo", no topo e na parte de contato desta página.',
   },
   {
     id: 'contato',
@@ -256,7 +293,7 @@ export const ASSISTANT_TOPICS: AssistantTopic[] = [
       'chamar',
       'entrevista',
     ],
-    answer: 'Ela prefere contato por WhatsApp ou e-mail:\n' + ASSISTANT_CONTACT,
+    answer: 'A Bruna prefere contato por WhatsApp ou e-mail:\n' + ASSISTANT_CONTACT,
   },
   {
     id: 'hobbies',
@@ -272,7 +309,8 @@ export const ASSISTANT_TOPICS: AssistantTopic[] = [
       'tempo livre',
     ],
     answer:
-      'Fora do código ela é fissurada pelo universo, ouve K/DA e joga ARAM, ARAM Desordem e TFT (League of Legends).',
+      'Fora do código a Bruna é fissurada pelo universo, ouve K/DA e joga ARAM, ARAM Desordem e TFT (League of Legends). ' +
+      'E, claro, faz carinho em mim nos intervalos.',
   },
 ];
 
