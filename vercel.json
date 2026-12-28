@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "site": {
+      "root": "./",
+      "framework": "angular",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist/portfolio/browser"
+    },
+    "assistente": {
+      "root": "api/",
+      "framework": "fastapi",
+      "entrypoint": "main:app",
+      "functions": {
+        "**/*.py": {
+          "excludeFiles": "{test_*.py,__pycache__/**}"
+        }
+      }
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "assistente" } },
+    { "source": "/(.*)", "destination": { "service": "site" } }
+  ]
+}

@@ -82,6 +82,7 @@ Código: https://github.com/BrubsMarcelle/to-do-list
 Fissurada pelo universo, ouve K/DA e joga ARAM, ARAM Desordem e TFT (League of Legends).
 
 ## Contato
+- Portfólio: https://bmgs.dev
 - E-mail: brubsmarcelle2022@gmail.com
 - WhatsApp: https://wa.me/5511965889796
 - LinkedIn: https://www.linkedin.com/in/bruna-marcelle-gregorio-silva-900b72224/
