@@ -19,7 +19,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 COPY api/requirements.txt api/requirements.txt
-RUN pip install --no-cache-dir -r api/requirements.txt "uvicorn>=0.30"
+RUN pip install --no-cache-dir -r api/requirements.txt
 
 COPY api ./api
 COPY --from=site /app/dist/portfolio/browser ./site

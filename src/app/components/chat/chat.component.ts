@@ -8,14 +8,13 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { ChatMessage, ChatService } from '../../services/chat.service';
+import { ASSISTANT_GREETING, ASSISTANT_SUGGESTIONS } from '../../data/assistant.data';
+import { AssistantService } from '../../services/assistant.service';
 
-const SUGESTOES = [
-  'Quais tecnologias ela usa no dia a dia?',
-  'Conta sobre o sistema de check-in gamificado.',
-  'Ela serve para uma vaga de Angular pleno?',
-  'Como posso falar com ela?',
-];
+export interface ChatMessage {
+  role: 'user' | 'assistant';
+  content: string;
+}
 
 @Component({
   selector: 'app-chat',
@@ -24,16 +23,15 @@ const SUGESTOES = [
   host: { '(document:keydown.escape)': 'close()' },
 })
 export class ChatComponent {
-  private readonly chat = inject(ChatService);
+  private readonly assistant = inject(AssistantService);
   private readonly injector = inject(Injector);
 
-  protected readonly suggestions = SUGESTOES;
+  protected readonly greeting = ASSISTANT_GREETING;
+  protected readonly suggestions = ASSISTANT_SUGGESTIONS;
   protected readonly isOpen = signal(false);
   protected readonly messages = signal<ChatMessage[]>([]);
   protected readonly draft = signal('');
-  protected readonly loading = signal(false);
-  protected readonly error = signal<string | null>(null);
-  protected readonly canSend = computed(() => !this.loading() && this.draft().trim().length > 0);
+  protected readonly canSend = computed(() => this.draft().trim().length > 0);
 
   private readonly input = viewChild<ElementRef<HTMLTextAreaElement>>('input');
   private readonly log = viewChild<ElementRef<HTMLElement>>('log');
@@ -61,45 +59,38 @@ export class ChatComponent {
   protected onKeydown(event: KeyboardEvent): void {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
-      void this.submit();
+      this.submit();
     }
   }
 
   protected ask(question: string): void {
     this.draft.set(question);
-    void this.submit();
+    this.submit();
   }
 
-  protected async submit(): Promise<void> {
+  protected submit(): void {
     const text = this.draft().trim();
-    if (!text || this.loading()) return;
+    if (!text) return;
 
-    const history: ChatMessage[] = [...this.messages(), { role: 'user', content: text }];
-    this.messages.set(history);
+    const reply = this.assistant.reply(text);
+    this.messages.update((list) => [
+      ...list,
+      { role: 'user', content: text },
+      { role: 'assistant', content: reply },
+    ]);
     this.draft.set('');
-    this.error.set(null);
-    this.loading.set(true);
     this.scrollToEnd();
-
-    try {
-      const reply = await this.chat.send(history);
-      this.messages.update((list) => [...list, { role: 'assistant', content: reply }]);
-    } catch (e) {
-      this.error.set(e instanceof Error ? e.message : 'Algo deu errado.');
-      // devolve a pergunta para a pessoa tentar de novo
-      this.messages.set(history.slice(0, -1));
-      this.draft.set(text);
-    } finally {
-      this.loading.set(false);
-      this.scrollToEnd();
-    }
   }
 
+  /** Rola até o começo da última pergunta, para a resposta ser lida do início. */
   private scrollToEnd(): void {
     afterNextRender(
       () => {
-        const el = this.log()?.nativeElement;
-        if (el) el.scrollTop = el.scrollHeight;
+        const log = this.log()?.nativeElement;
+        if (!log) return;
+        const questions = log.querySelectorAll<HTMLElement>('.msg--user');
+        const last = questions[questions.length - 1];
+        log.scrollTop = last ? last.offsetTop - log.offsetTop - 8 : log.scrollHeight;
       },
       { injector: this.injector },
     );

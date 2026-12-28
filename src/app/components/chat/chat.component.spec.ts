@@ -1,15 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { ChatComponent } from './chat.component';
-import { ChatService } from '../../services/chat.service';
 
 describe('ChatComponent', () => {
-  let send: ReturnType<typeof vi.fn>;
-
   beforeEach(async () => {
-    send = vi.fn();
     await TestBed.configureTestingModule({
       imports: [ChatComponent],
-      providers: [{ provide: ChatService, useValue: { send } }],
     }).compileComponents();
   });
 
@@ -35,34 +30,34 @@ describe('ChatComponent', () => {
     expect(opened.el.querySelectorAll('.suggestion').length).toBe(4);
   });
 
-  it('sends a suggestion and shows the reply', async () => {
-    send.mockResolvedValue('Ela usa Angular, .NET e Python.');
+  it('answers a suggestion locally, without calling any API', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
     const { fixture, el } = await open();
 
     el.querySelector<HTMLButtonElement>('.suggestion')!.click();
-    await fixture.whenStable();
     fixture.detectChanges();
+    await fixture.whenStable();
 
-    expect(send).toHaveBeenCalledWith([
-      { role: 'user', content: 'Quais tecnologias ela usa no dia a dia?' },
-    ]);
-    const texts = Array.from(el.querySelectorAll('.msg')).map((m) => m.textContent?.trim());
-    expect(texts.at(-1)).toContain('Ela usa Angular, .NET e Python.');
+    const texts = Array.from(el.querySelectorAll('.msg')).map((m) => m.textContent?.trim() ?? '');
+    expect(texts.at(-2)).toContain('Quais tecnologias ela usa no dia a dia?');
+    expect(texts.at(-1)).toContain('Angular');
     expect(el.querySelectorAll('.suggestion').length).toBe(0);
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
   });
 
-  it('shows the error and keeps the question to retry', async () => {
-    send.mockRejectedValue(new Error('Muitas perguntas seguidas.'));
+  it('answers a typed question with Enter and clears the field', async () => {
     const { fixture, el } = await open();
-
-    el.querySelector<HTMLButtonElement>('.suggestion')!.click();
-    await fixture.whenStable();
+    const textarea = el.querySelector<HTMLTextAreaElement>('textarea')!;
+    textarea.value = 'Ela sabe Java?';
+    textarea.dispatchEvent(new Event('input'));
     fixture.detectChanges();
+    textarea.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    fixture.detectChanges();
+    await fixture.whenStable();
 
-    expect(el.querySelector('[role="alert"]')?.textContent).toContain('Muitas perguntas seguidas.');
-    expect(el.querySelector<HTMLTextAreaElement>('textarea')!.value).toBe(
-      'Quais tecnologias ela usa no dia a dia?',
-    );
-    expect(el.querySelectorAll('.msg--user').length).toBe(0);
+    const last = Array.from(el.querySelectorAll('.msg--assistant')).at(-1)?.textContent ?? '';
+    expect(last).toContain('Java não aparece no currículo');
+    expect(textarea.value).toBe('');
   });
 });
