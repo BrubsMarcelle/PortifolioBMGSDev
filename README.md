@@ -1,5 +1,47 @@
 # Portfolio
 
+## Assistente do portfólio (chatbot)
+
+O botão "Pergunte sobre mim" abre um chat que responde perguntas sobre a carreira, as skills e os projetos da Bruna, inclusive se ela combina com uma vaga.
+
+Como funciona:
+
+- **Front (Angular):** `src/app/components/chat` e `src/app/services/chat.service.ts` mandam a conversa para `POST /api/chat`.
+- **Back (Python/FastAPI):** `api/main.py` valida a mensagem, aplica um limite por IP e chama a API da Anthropic. A chave fica só no servidor, nunca no navegador.
+- **Conhecimento:** `api/curriculo.md` é tudo o que o assistente sabe. Ao mudar algo no site (`portfolio.data.ts`), atualize esse arquivo também.
+- **Comportamento:** as regras (não inventar, ser sincero sobre encaixe em vagas, só falar da Bruna) ficam em `api/prompt.py`.
+
+### Rodar localmente
+
+```bash
+# 1. Back-end (na raiz do projeto)
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt -r requirements-dev.txt
+cp .env.example .env               # preencha ANTHROPIC_API_KEY
+uvicorn api.main:app --reload --port 8000 --env-file .env
+
+# 2. Front-end (outro terminal)
+npm start
+```
+
+O `ng serve` repassa as chamadas de `/api` para `localhost:8000` (veja `proxy.conf.json`).
+Sem a chave configurada, o chat abre normalmente e mostra "O assistente ainda não foi configurado".
+
+### Testes
+
+```bash
+pytest api          # back-end
+npm test            # front-end
+```
+
+### Antes de publicar
+
+- Crie a chave em https://console.anthropic.com e defina um **limite de gasto mensal** lá.
+- Configure `ANTHROPIC_API_KEY` como variável de ambiente na hospedagem (nunca no código).
+- O limite por IP é em memória: segura abuso casual, mas o teto real de custo é o limite de gasto da conta.
+
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
 
 ## Development server
