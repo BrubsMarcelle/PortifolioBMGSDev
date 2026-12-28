@@ -89,6 +89,22 @@ describe('AppComponent', () => {
     expect(mailtoAnchor?.hasAttribute('target')).toBe(false);
   });
 
+  it('should show availability and offer the resume download in the hero and in contact', async () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(el.querySelector('.hero__status')?.textContent?.trim()).toBe(
+      'Disponível para novas oportunidades',
+    );
+    const downloads = el.querySelectorAll('a[href="curriculo-bruna-marcelle.pdf"]');
+    expect(downloads.length).toBe(2);
+    for (const a of Array.from(downloads)) {
+      expect(a.getAttribute('download')).toBe('Curriculo-Bruna-Marcelle.pdf');
+    }
+  });
+
   it('should keep unique SVG defs IDs across the page', async () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();

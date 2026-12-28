@@ -2,7 +2,8 @@
 
 ## Resumo
 - Desenvolvedora Full Stack com foco em front-end.
-- Nível atual: júnior (cargo: Desenvolvedora de Software I).
+- Nível: júnior (último cargo: Desenvolvedora de Software I, na DM).
+- Situação atual: saiu da DM em dezembro de 2026 e está disponível para novas oportunidades.
 - Constrói interfaces em Angular, React e TypeScript, com back-end em C#/.NET e Python.
 - Mora em São José dos Campos, SP.
 - Veio do atendimento ao cliente (SAC) e levou para o desenvolvimento a visão de processos e regras de negócio. Cria e consome APIs REST, integra sistemas corporativos e constrói telas pensando em quem vai usar.
@@ -15,16 +16,17 @@
 
 ## Números
 - 4+ anos em desenvolvimento de software.
-- 7 anos de trajetória na DM (empresa onde começou no SAC e virou desenvolvedora).
+- 7 anos de trajetória na DM, de mai/2019 a dez/2026 (empresa do ramo financeiro onde começou no SAC e virou desenvolvedora).
 - 2 projetos full stack autorais.
 
 ## Formação
 - Graduação em Ciência da Computação (out/2021 – nov/2025), concluída.
 - Pós-graduação em Desenvolvimento Full Stack (2026–2027), em andamento.
 
-## Experiência (todas na DM)
-### Desenvolvedora de Software I — fev/2025 até hoje
-Aplicações full stack com C#/.NET e Python no back-end e Angular/React no front. Criou APIs REST entre sistemas corporativos, arquitetou o portal web do SAC e construiu o chatbot de atendimento com Zenvia e Blip.
+## Experiência (todas na DM, de mai/2019 a dez/2026)
+### Desenvolvedora de Software I — fev/2025 a dez/2026
+Aplicações full stack com C#/.NET e Python no back-end e Angular/React no front. Criou APIs REST entre sistemas corporativos e construiu o chatbot de atendimento do SAC com Zenvia e Blip.
+Destaque: percebeu que o atendimento consultava uma aplicação legada lenta e ainda precisava de uma segunda plataforma, o que elevava o tempo médio de atendimento (TMA), e propôs unificar tudo num único backoffice. Participou desde o início (refinamentos, acompanhamento de UX) e atuou principalmente no front-end em Angular, com services organizados por tema, e na integração com o BFF em Python (FastAPI), que reúne os dados das APIs de outras squads. A arquitetura usa microsserviços e microfrontends com single-spa. O tratamento de falhas das integrações evoluiu até uma tela de retry com mensagem clara para acionar o suporte. Com o sistema, o atendente passou a ver tudo numa tela só. Ela tem menos experiência prática com o back-end em .NET do que com Angular e Python, e está aprofundando esse lado.
 
 ### Assistente de Desenvolvimento I — abr/2022 a fev/2025
 Back-end em C# com EF Core e SQL Server, interfaces responsivas com React e Angular, testes, correção de bugs e documentação técnica.
@@ -80,6 +82,7 @@ Código: https://github.com/BrubsMarcelle/to-do-list
 Fissurada pelo universo, ouve K/DA e joga ARAM, ARAM Desordem e TFT (League of Legends).
 
 ## Contato
+- Portfólio: https://bmgs.dev
 - E-mail: brubsmarcelle2022@gmail.com
 - WhatsApp: https://wa.me/5511965889796
 - LinkedIn: https://www.linkedin.com/in/bruna-marcelle-gregorio-silva-900b72224/

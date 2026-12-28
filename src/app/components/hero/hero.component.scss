@@ -66,6 +66,34 @@
   color: var(--text);
 }
 
+.hero__btn-resume {
+  color: var(--accent);
+  padding: 0 12px;
+
+  &:hover {
+    color: var(--accent-hover);
+  }
+}
+
+.hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  font: 500 14px/1.2 Inter, sans-serif;
+}
+
+.hero__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
 .hero__chips {
   display: flex;
   flex-wrap: wrap;

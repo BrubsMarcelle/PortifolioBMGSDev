@@ -17,7 +17,7 @@ Como funciona:
 # 1. Back-end (na raiz do projeto)
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt -r requirements-dev.txt
+pip install -r api/requirements.txt -r requirements-dev.txt
 cp .env.example .env               # preencha ANTHROPIC_API_KEY
 uvicorn api.main:app --reload --port 8000 --env-file .env
 
@@ -34,6 +34,33 @@ Sem a chave configurada, o chat abre normalmente e mostra "O assistente ainda n�
 pytest api          # back-end
 npm test            # front-end
 ```
+
+### Publicação na VPS com Coolify (bmgs.dev)
+
+O `Dockerfile` monta tudo num container só: primeiro faz o build do Angular, depois sobe a API em FastAPI, que também serve o site. `bmgs.dev` abre o portfólio e `bmgs.dev/api/...` responde o assistente.
+
+1. Acesse o painel do Coolify (no template da Hostinger: `http://IP-DA-VPS:3000`). Use uma senha forte.
+2. **Projects › Add New Project › Add New Resource › Public Repository** (ou GitHub App, se o repositório ficar privado) com `https://github.com/BrubsMarcelle/PortifolioBMGSDev`, branch `main`.
+3. **Build Pack:** `Dockerfile`. **Porta:** `8000`.
+4. **Environment Variables:** `ANTHROPIC_API_KEY` (opcionais: `ANTHROPIC_MODEL`, `CHAT_RATE_LIMIT`, `CHAT_RATE_WINDOW`).
+5. **Deploy** e teste pelo endereço `*.sslip.io` que o Coolify gerar: a página, o download do currículo e o chat.
+6. **Domínios:** em Domains, coloque `https://bmgs.dev,https://www.bmgs.dev`.
+7. **DNS na Hostinger:** registros **A** de `@` e de `www` apontando para o IP da VPS. Apague os A/AAAA antigos do `@`.
+8. Quando o DNS propagar, o Coolify (Traefik) emite o certificado HTTPS sozinho. Domínios `.dev` só abrem com HTTPS, então o site pode dar erro até lá.
+9. Para deploy automático a cada push na `main`, ative em **Webhooks / Auto Deploy** (com o GitHub App é automático).
+
+O `vercel.json` continua no repositório como alternativa de hospedagem na Vercel.
+
+### Alternativa: Vercel
+
+O `vercel.json` usa Vercel Services: o Angular (`site`) e a API em Python (`assistente`, pasta `api/`) saem no mesmo deploy e no mesmo domínio. Tudo em `/api/...` vai para a API; o resto vai para o site.
+
+1. Em vercel.com, importe este repositório (Add New › Project). A Vercel lê o `vercel.json` sozinha.
+2. Em Settings › Environment Variables, crie `ANTHROPIC_API_KEY`.
+3. Teste no endereço `*.vercel.app` que a Vercel gerar: a página, o download do currículo e o chat.
+4. Em Settings › Domains, adicione `bmgs.dev` (e aceite o `www.bmgs.dev` que ela sugere).
+5. Na Hostinger (DNS do domínio), crie os registros que a Vercel mostrar: um **A** em `@` e um **CNAME** em `www`. Apague os registros A/AAAA antigos do `@`.
+6. Espere a propagação; o HTTPS é ativado automaticamente.
 
 ### Antes de publicar
 
