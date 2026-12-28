@@ -1,75 +1,48 @@
-# Portfolio
+# Portfólio BMGS.dev
 
-## Assistente do portfólio (chatbot)
+Portfólio da Bruna Marcelle em Angular, publicado em https://bmgs.dev.
 
-O botão "Pergunte sobre mim" abre um chat que responde perguntas sobre a carreira, as skills e os projetos da Bruna, inclusive se ela combina com uma vaga.
+## Assistente do portfólio (sem IA)
 
-Como funciona:
+O botão "Pergunte sobre mim" abre um chat que responde perguntas sobre a carreira, as skills e os projetos, **sem IA e sem custo**: tudo roda no navegador.
 
-- **Front (Angular):** `src/app/components/chat` e `src/app/services/chat.service.ts` mandam a conversa para `POST /api/chat`.
-- **Back (Python/FastAPI):** `api/main.py` valida a mensagem, aplica um limite por IP e chama a API da Anthropic. A chave fica só no servidor, nunca no navegador.
-- **Conhecimento:** `api/curriculo.md` é tudo o que o assistente sabe. Ao mudar algo no site (`portfolio.data.ts`), atualize esse arquivo também.
-- **Comportamento:** as regras (não inventar, ser sincero sobre encaixe em vagas, só falar da Bruna) ficam em `api/prompt.py`.
+- **Respostas prontas:** `src/app/data/assistant.data.ts`, em `ASSISTANT_TOPICS`. Cada tema tem palavras-chave (sem acento, em minúsculas) e a resposta. Para mudar um texto ou ensinar uma pergunta nova, edite esse arquivo.
+- **Tecnologias:** `TECH_SKILLS` lista o que ela tem (`has: true`) e o que não aparece no currículo (`has: false`, com a experiência mais próxima em `similar`).
+- **Comparação de vagas:** quando a pessoa cola a descrição de uma vaga, `src/app/services/assistant.service.ts` procura as tecnologias citadas e avisa sobre senioridade, inglês, modalidade e PCD.
+- Quando não reconhece a pergunta, responde que não sabe e mostra os contatos.
 
-### Rodar localmente
+Ao mudar algo na página (`src/app/data/portfolio.data.ts`), confira se o `assistant.data.ts` continua dizendo o mesmo.
 
-```bash
-# 1. Back-end (na raiz do projeto)
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r api/requirements.txt -r requirements-dev.txt
-cp .env.example .env               # preencha ANTHROPIC_API_KEY
-uvicorn api.main:app --reload --port 8000 --env-file .env
-
-# 2. Front-end (outro terminal)
-npm start
-```
-
-O `ng serve` repassa as chamadas de `/api` para `localhost:8000` (veja `proxy.conf.json`).
-Sem a chave configurada, o chat abre normalmente e mostra "O assistente ainda não foi configurado".
-
-### Testes
+## Rodar localmente
 
 ```bash
-pytest api          # back-end
-npm test            # front-end
+npm install
+npm start          # http://localhost:4200
 ```
 
-### Publicação na VPS com Coolify (bmgs.dev)
+## Testes
 
-O `Dockerfile` monta tudo num container só: primeiro faz o build do Angular, depois sobe a API em FastAPI, que também serve o site. `bmgs.dev` abre o portfólio e `bmgs.dev/api/...` responde o assistente.
+```bash
+npm test           # front-end (inclui o assistente)
+pytest api         # servidor de produção
+```
 
-1. Acesse o painel do Coolify (no template da Hostinger: `http://IP-DA-VPS:3000`). Use uma senha forte.
-2. **Projects › Add New Project › Add New Resource › Public Repository** (ou GitHub App, se o repositório ficar privado) com `https://github.com/BrubsMarcelle/PortifolioBMGSDev`, branch `main`.
-3. **Build Pack:** `Dockerfile`. **Porta:** `8000`.
-4. **Environment Variables:** `ANTHROPIC_API_KEY` (opcionais: `ANTHROPIC_MODEL`, `CHAT_RATE_LIMIT`, `CHAT_RATE_WINDOW`).
-5. **Deploy** e teste pelo endereço `*.sslip.io` que o Coolify gerar: a página, o download do currículo e o chat.
-6. **Domínios:** em Domains, coloque `https://bmgs.dev,https://www.bmgs.dev`.
-7. **DNS na Hostinger:** registros **A** de `@` e de `www` apontando para o IP da VPS. Apague os A/AAAA antigos do `@`.
-8. Quando o DNS propagar, o Coolify (Traefik) emite o certificado HTTPS sozinho. Domínios `.dev` só abrem com HTTPS, então o site pode dar erro até lá.
-9. Para deploy automático a cada push na `main`, ative em **Webhooks / Auto Deploy** (com o GitHub App é automático).
+## Publicação na VPS com Coolify (bmgs.dev)
 
-O `vercel.json` continua no repositório como alternativa de hospedagem na Vercel.
+O `Dockerfile` faz o build do Angular e sobe um servidor FastAPI pequeno que entrega o site (e `/api/health` para o healthcheck do Coolify).
+
+1. Painel do Coolify: crie o recurso a partir de `https://github.com/BrubsMarcelle/PortifolioBMGSDev`, branch `main`.
+2. **Build Pack:** `Dockerfile`. **Porta:** `8000`. Não precisa de variáveis de ambiente.
+3. **Domains:** `https://bmgs.dev,https://www.bmgs.dev`.
+4. **DNS na Hostinger:** registro **A** de `@` para o IP da VPS e **CNAME** `www` para `bmgs.dev`. Sem registros AAAA nem redirecionamento de domínio.
+5. O Coolify (Traefik) emite o HTTPS sozinho. Domínios `.dev` só abrem com HTTPS.
+6. Com **Auto Deploy** ligado, cada merge na `main` atualiza o site.
 
 ### Alternativa: Vercel
 
-O `vercel.json` usa Vercel Services: o Angular (`site`) e a API em Python (`assistente`, pasta `api/`) saem no mesmo deploy e no mesmo domínio. Tudo em `/api/...` vai para a API; o resto vai para o site.
+O `vercel.json` sobe o site (`site`) e o servidor de `api/` (`assistente`) no mesmo deploy. Importe o repositório na Vercel e adicione o domínio em Settings › Domains.
 
-1. Em vercel.com, importe este repositório (Add New › Project). A Vercel lê o `vercel.json` sozinha.
-2. Em Settings › Environment Variables, crie `ANTHROPIC_API_KEY`.
-3. Teste no endereço `*.vercel.app` que a Vercel gerar: a página, o download do currículo e o chat.
-4. Em Settings › Domains, adicione `bmgs.dev` (e aceite o `www.bmgs.dev` que ela sugere).
-5. Na Hostinger (DNS do domínio), crie os registros que a Vercel mostrar: um **A** em `@` e um **CNAME** em `www`. Apague os registros A/AAAA antigos do `@`.
-6. Espere a propagação; o HTTPS é ativado automaticamente.
-
-### Antes de publicar
-
-- Crie a chave em https://console.anthropic.com e defina um **limite de gasto mensal** lá.
-- Configure `ANTHROPIC_API_KEY` como variável de ambiente na hospedagem (nunca no código).
-- O limite por IP é em memória: segura abuso casual, mas o teto real de custo é o limite de gasto da conta.
-
-
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+## Angular CLI
 
 ## Development server
 

@@ -140,3 +140,75 @@
 .delay-05 {
   animation-delay: 0.5s;
 }
+
+// Galáxia animada: braços girando, planetas em órbita e o sol pulsando.
+.galaxy__arms,
+.galaxy__nebula,
+.galaxy__orbit {
+  transform-box: view-box;
+  transform-origin: 220px 220px;
+  animation: galaxy-spin linear infinite;
+}
+
+.galaxy__arms {
+  animation-duration: 120s;
+}
+
+.galaxy__nebula {
+  animation-duration: 200s;
+  animation-direction: reverse;
+}
+
+.galaxy__orbit--inner {
+  animation-duration: 16s;
+}
+
+.galaxy__orbit--middle {
+  animation-duration: 36s;
+}
+
+.galaxy__orbit--outer {
+  animation-duration: 64s;
+}
+
+// mantém a inclinação do anel do planeta enquanto ele orbita
+.galaxy__keep-tilt {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: galaxy-spin 36s linear infinite reverse;
+}
+
+.galaxy__halo,
+.galaxy__core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: galaxy-pulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes galaxy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes galaxy-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galaxy__arms,
+  .galaxy__nebula,
+  .galaxy__orbit,
+  .galaxy__keep-tilt,
+  .galaxy__halo,
+  .galaxy__core {
+    animation: none;
+  }
+}
