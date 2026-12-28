@@ -74,3 +74,42 @@
   font-size: 15px;
   line-height: 1.4;
 }
+
+// Celular: menos margem lateral para o conteúdo caber
+@media (max-width: 600px) {
+  .about {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .about__card {
+    padding: 24px;
+    gap: 32px;
+  }
+
+  .about__title {
+    font-size: 26px;
+  }
+
+  .about__metrics {
+    gap: 12px;
+  }
+
+  .about__metric {
+    padding: 16px;
+  }
+
+  .about__metric-value {
+    font-size: 36px;
+  }
+
+  .about__metric-value--compact {
+    font-size: 24px;
+  }
+
+  .about__metric-label {
+    font-size: 14px;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+}

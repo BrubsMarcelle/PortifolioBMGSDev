@@ -37,3 +37,11 @@
   padding: 12px 14px;
   font-size: 15px;
 }
+
+// Celular: menos margem lateral para o conteúdo caber
+@media (max-width: 600px) {
+  .site-header {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

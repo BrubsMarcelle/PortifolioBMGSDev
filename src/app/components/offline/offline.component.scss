@@ -103,3 +103,24 @@
 .delay-04 {
   animation-delay: 0.4s;
 }
+
+// Celular: menos margem lateral para o conteúdo caber
+@media (max-width: 600px) {
+  .offline {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .offline__banner {
+    padding: 24px 16px 96px;
+  }
+
+  .offline__panel {
+    padding: 20px;
+  }
+
+  .offline__title {
+    font-size: clamp(22px, 7.4vw, 44px);
+    overflow-wrap: anywhere;
+  }
+}

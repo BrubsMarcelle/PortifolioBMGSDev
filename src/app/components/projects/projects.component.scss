@@ -73,3 +73,16 @@
   font-weight: 600;
   padding: 12px 0;
 }
+
+// Celular: menos margem lateral para o conteúdo caber
+@media (max-width: 600px) {
+  .projects {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .projects__name {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+  }
+}
