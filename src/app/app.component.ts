@@ -8,6 +8,7 @@ import { TimelineComponent } from './components/timeline/timeline.component';
 import { ProjectsComponent } from './components/projects/projects.component';
 import { OfflineComponent } from './components/offline/offline.component';
 import { FooterComponent } from './components/footer/footer.component';
+import { ChatComponent } from './components/chat/chat.component';
 
 @Component({
   selector: 'app-root',
@@ -21,6 +22,7 @@ import { FooterComponent } from './components/footer/footer.component';
     ProjectsComponent,
     OfflineComponent,
     FooterComponent,
+    ChatComponent,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
