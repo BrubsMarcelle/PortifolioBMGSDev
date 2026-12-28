@@ -9,7 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ASSISTANT_GREETING, ASSISTANT_SUGGESTIONS } from '../../data/assistant.data';
-import { AssistantService } from '../../services/assistant.service';
+import { AssistantService, normalize } from '../../services/assistant.service';
 
 export interface ChatMessage {
   role: 'user' | 'assistant';
@@ -27,7 +27,12 @@ export class ChatComponent {
   private readonly injector = inject(Injector);
 
   protected readonly greeting = ASSISTANT_GREETING;
-  protected readonly suggestions = ASSISTANT_SUGGESTIONS;
+  protected readonly avatar = 'layka-avatar.png';
+  /** Perguntas prontas já feitas: somem do menu que aparece depois de cada resposta. */
+  private readonly asked = signal<ReadonlySet<string>>(new Set());
+  protected readonly suggestions = computed(() =>
+    ASSISTANT_SUGGESTIONS.filter((s) => !this.asked().has(normalize(s))),
+  );
   protected readonly isOpen = signal(false);
   protected readonly messages = signal<ChatMessage[]>([]);
   protected readonly draft = signal('');
@@ -73,6 +78,10 @@ export class ChatComponent {
     if (!text) return;
 
     const reply = this.assistant.reply(text);
+    const key = normalize(text);
+    if (ASSISTANT_SUGGESTIONS.some((s) => normalize(s) === key)) {
+      this.asked.update((set) => new Set(set).add(key));
+    }
     this.messages.update((list) => [
       ...list,
       { role: 'user', content: text },

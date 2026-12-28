@@ -19,7 +19,7 @@ describe('AssistantService', () => {
   it('answers about a single technology honestly', () => {
     expect(assistant.reply('Ela sabe Python?')).toContain('Sim, Python');
     const java = assistant.reply('E Java?');
-    expect(java).toContain('Java não aparece no currículo');
+    expect(java).toContain('Java não aparece no currículo da Bruna');
     expect(java).toContain('C#/.NET');
   });
 
@@ -49,6 +49,12 @@ describe('AssistantService', () => {
     const reply = assistant.reply('Ela serve para uma vaga de Angular pleno?');
     expect(reply).toContain('Tem: Angular.');
     expect(reply).toContain('nível pleno');
+  });
+
+  it('speaks as Layka', () => {
+    expect(assistant.reply('Quem é você?')).toContain('Eu sou a Layka');
+    expect(assistant.reply('Qual projeto ela mais se orgulha?')).toContain('backoffice');
+    expect(assistant.reply('Ela serve para uma vaga de Angular pleno?')).toContain('farejada');
   });
 
   it('falls back to contact info when it does not know', () => {

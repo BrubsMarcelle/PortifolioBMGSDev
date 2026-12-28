@@ -1,9 +1,10 @@
 @if (isOpen()) {
   <section id="assistente" class="panel" role="dialog" aria-labelledby="assistente-titulo">
     <div class="panel__top">
-      <div>
+      <img class="panel__avatar" [src]="avatar" alt="" width="48" height="48" />
+      <div class="panel__heading">
         <p class="eyebrow panel__eyebrow">// transmissão aberta</p>
-        <p id="assistente-titulo" class="panel__title">Pergunte sobre a Bruna</p>
+        <p id="assistente-titulo" class="panel__title">Layka, assistente da Bruna</p>
       </div>
       <button type="button" class="panel__close" aria-label="Fechar assistente" (click)="close()">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -16,11 +17,14 @@
       <p class="msg msg--assistant">{{ greeting }}</p>
       @for (m of messages(); track $index) {
         <!-- prettier-ignore -->
-        <p class="msg" [class.msg--user]="m.role === 'user'" [class.msg--assistant]="m.role === 'assistant'"><span class="sr-only">{{ m.role === 'user' ? 'Você: ' : 'Assistente: ' }}</span>{{ m.content }}</p>
+        <p class="msg" [class.msg--user]="m.role === 'user'" [class.msg--assistant]="m.role === 'assistant'"><span class="sr-only">{{ m.role === 'user' ? 'Você: ' : 'Layka: ' }}</span>{{ m.content }}</p>
       }
-      @if (messages().length === 0) {
+      @if (suggestions().length) {
+        @if (messages().length) {
+          <p class="panel__more">Quer saber mais?</p>
+        }
         <div class="panel__suggestions">
-          @for (s of suggestions; track s) {
+          @for (s of suggestions(); track s) {
             <button type="button" class="suggestion" (click)="ask(s)">{{ s }}</button>
           }
         </div>
@@ -39,13 +43,18 @@
         (input)="onInput($event)"
         (keydown)="onKeydown($event)"
       ></textarea>
-      <button type="submit" class="panel__send" aria-label="Enviar pergunta" [disabled]="!canSend()">
+      <button
+        type="submit"
+        class="panel__send"
+        aria-label="Enviar pergunta"
+        [disabled]="!canSend()"
+      >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 12h15M13 6l6 6-6 6" />
         </svg>
       </button>
     </form>
-    <p class="panel__note">Respostas prontas, a partir do currículo. Para o resto, fale direto com ela.</p>
+    <p class="panel__note">Respostas prontas, escritas a partir do currículo da Bruna.</p>
   </section>
 }
 
@@ -57,9 +66,6 @@
   aria-controls="assistente"
   (click)="toggle()"
 >
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="12" cy="12" r="3" />
-    <path d="M5 19a10 10 0 010-14M19 5a10 10 0 010 14M8 16a5.5 5.5 0 010-8M16 8a5.5 5.5 0 010 8" />
-  </svg>
-  <span>{{ isOpen() ? 'Fechar' : 'Pergunte sobre mim' }}</span>
+  <img class="launcher__avatar" [src]="avatar" alt="" width="32" height="32" />
+  <span>{{ isOpen() ? 'Fechar' : 'Pergunte à Layka' }}</span>
 </button>

@@ -144,7 +144,7 @@ function missingLabel(skill: TechSkill): string {
 function jobAnswer(skills: TechSkill[], notes: string[]): string {
   const has = skills.filter((s) => s.has).map((s) => s.label);
   const missing = skills.filter((s) => !s.has).map(missingLabel);
-  const match = ['Comparando com o currículo dela:'];
+  const match = ['Dei uma farejada na vaga e comparei com o currículo da Bruna:'];
   if (has.length) match.push(`Tem: ${has.join(', ')}.`);
   if (missing.length) match.push(`Não aparece no currículo: ${missing.join('; ')}.`);
   if (!has.length && !missing.length) {
@@ -155,7 +155,7 @@ function jobAnswer(skills: TechSkill[], notes: string[]): string {
   const blocks = [match.join('\n')];
   if (notes.length) blocks.push(notes.join('\n'));
   blocks.push(
-    `Esta comparação olha só as palavras da vaga. Para conversar sobre ela:\n${ASSISTANT_CONTACT}`,
+    `Eu só comparo as palavras da vaga, então vale conversar com ela:\n${ASSISTANT_CONTACT}`,
   );
   return blocks.join('\n\n');
 }
@@ -163,11 +163,11 @@ function jobAnswer(skills: TechSkill[], notes: string[]): string {
 function skillAnswer(skills: TechSkill[]): string {
   return skills
     .map((s) => {
-      if (s.has) return `Sim, ${s.label} está no currículo dela${s.note ? `: ${s.note}` : '.'}`;
+      if (s.has) return `Sim, ${s.label} está no currículo da Bruna${s.note ? `: ${s.note}` : '.'}`;
       const extra = [s.note, s.similar ? `O mais próximo que ela tem é ${s.similar}.` : '']
         .filter(Boolean)
         .join(' ');
-      return `${s.label} não aparece no currículo dela.${extra ? ` ${extra}` : ''}`;
+      return `${s.label} não aparece no currículo da Bruna.${extra ? ` ${extra}` : ''}`;
     })
     .join('\n');
 }
