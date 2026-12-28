@@ -1,5 +1,6 @@
 <section id="inicio" class="hero">
   <div class="hero__content">
+    <p class="hero__status"><span class="hero__status-dot" aria-hidden="true"></span>{{ hero().availability }}</p>
     <p class="eyebrow hero__eyebrow">{{ hero().eyebrow }}</p>
     <h1 class="hero__title">
       {{ hero().firstName }}<br />{{ hero().lastName }}<span class="hero__dot">.</span>
@@ -11,6 +12,7 @@
     <div class="hero__actions">
       <a class="btn hero__btn-primary" [href]="hero().primaryCta.href">{{ hero().primaryCta.label }}</a>
       <a class="btn hero__btn-secondary" [href]="hero().secondaryCta.href">{{ hero().secondaryCta.label }}</a>
+      <a class="btn hero__btn-resume" [href]="hero().resumeCta.href" [attr.download]="hero().resumeCta.fileName"><svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>{{ hero().resumeCta.label }}</a>
     </div>
     <div class="hero__chips">
       @for (chip of hero().chips; track chip) {

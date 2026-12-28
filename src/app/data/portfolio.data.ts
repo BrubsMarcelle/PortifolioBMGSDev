@@ -11,7 +11,14 @@ export interface HeaderData {
   navItems: NavItem[];
 }
 
+export interface DownloadLink {
+  label: string;
+  href: string;
+  fileName: string;
+}
+
 export interface HeroData {
+  availability: string;
   eyebrow: string;
   firstName: string;
   lastName: string;
@@ -20,6 +27,7 @@ export interface HeroData {
   descriptionAfter: string;
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
+  resumeCta: DownloadLink;
   chips: string[];
   galaxyAriaLabel: string;
 }
@@ -104,6 +112,7 @@ export interface ContactData {
   titleBeforeQuestion: string;
   subtitle: string;
   links: ContactLink[];
+  resume: DownloadLink;
   footerNote: string;
 }
 
@@ -133,6 +142,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     ],
   },
   hero: {
+    availability: 'Disponível para novas oportunidades',
     eyebrow: '// transmissão recebida de São José dos Campos',
     firstName: 'Bruna',
     lastName: 'Marcelle',
@@ -142,6 +152,11 @@ export const PORTFOLIO_DATA: PortfolioData = {
       '. Construo interfaces em Angular, React e TypeScript, com back-end em C#/.NET e Python dando suporte por trás.',
     primaryCta: { label: 'Ver projetos', href: '#projetos' },
     secondaryCta: { label: 'Vamos conversar', href: '#contato' },
+    resumeCta: {
+      label: 'Baixar currículo',
+      href: 'curriculo-bruna-marcelle.pdf',
+      fileName: 'Curriculo-Bruna-Marcelle.pdf',
+    },
     chips: ['Angular', 'React', 'TypeScript', 'C# / .NET', 'Python'],
     galaxyAriaLabel:
       'Galáxia espiral com nebulosa, estrelas e um sistema planetário com planeta de anéis em tons de dourado, coral, lavanda e aurora',
@@ -344,6 +359,11 @@ export const PORTFOLIO_DATA: PortfolioData = {
         external: true,
       },
     ],
+    resume: {
+      label: 'Baixar currículo (PDF)',
+      href: 'curriculo-bruna-marcelle.pdf',
+      fileName: 'Curriculo-Bruna-Marcelle.pdf',
+    },
     footerNote: 'Feito com Angular, café e poeira de estrelas · São José dos Campos, SP',
   },
 };

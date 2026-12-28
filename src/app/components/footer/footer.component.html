@@ -30,6 +30,7 @@
         >
       }
     }
+    <a class="btn footer__btn--resume" [href]="contact().resume.href" [attr.download]="contact().resume.fileName"><svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>{{ contact().resume.label }}</a>
   </div>
   <p class="footer__note">{{ contact().footerNote }}</p>
 </footer>
