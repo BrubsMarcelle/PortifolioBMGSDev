@@ -212,3 +212,11 @@
     animation: none;
   }
 }
+
+// Celular: menos margem lateral para o conteúdo caber
+@media (max-width: 600px) {
+  .hero {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

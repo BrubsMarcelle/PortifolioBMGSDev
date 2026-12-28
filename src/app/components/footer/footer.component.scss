@@ -72,3 +72,11 @@
   font: 400 13px/1.5 'JetBrains Mono', monospace;
   color: var(--muted);
 }
+
+// Celular: menos margem lateral para o conteúdo caber
+@media (max-width: 600px) {
+  .footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
