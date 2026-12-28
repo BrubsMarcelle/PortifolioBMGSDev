@@ -177,7 +177,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         color: 'var(--coral)',
       },
       {
-        value: '2',
+        value: '4',
         label: 'projetos full stack autorais',
         color: 'var(--teal)',
       },
