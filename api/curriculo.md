@@ -69,12 +69,6 @@ Código: https://github.com/BrubsMarcelle/NLW
 API de lista de tarefas em Python com FastAPI, SQLAlchemy e PostgreSQL no Supabase, com Docker.
 Código: https://github.com/BrubsMarcelle/to-do-list
 
-#### PlannerFinanceiro
-Planejamento financeiro em monorepo: Angular no front, Python no back e PostgreSQL no Supabase. Tem autenticação, envelopes de gastos, contas recorrentes e dashboards.
-
-#### MockUp Data API
-API REST com interface em Angular para gerar, transformar e simular massas de dados em JSON para testes integrados.
-
 ### Estudos
 - CleanArchMvc: estudo de Clean Architecture com ASP.NET Core MVC e C# (camadas Domain, Application, Infra.Data, Infra.IoC e WebUI; EF Core, injeção de dependência, CQRS e testes de domínio). https://github.com/BrubsMarcelle/CleanArchMvc
 - Livraria: estudos de Blazor com .NET 8, em camadas (Domain, Application, Infrastructure, CrossCutting). https://github.com/BrubsMarcelle/Livraria

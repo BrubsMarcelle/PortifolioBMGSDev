@@ -27,7 +27,7 @@ describe('AppComponent', () => {
     expect(el.querySelector('nav[aria-label="Seções"]')?.querySelectorAll('a').length).toBe(5);
 
     const headings = Array.from(el.querySelectorAll('h1, h2, h3')).map(
-      (h) => `${h.tagName}:${normalize(h.textContent)}`
+      (h) => `${h.tagName}:${normalize(h.textContent)}`,
     );
     expect(headings).toEqual([
       'H1:BrunaMarcelle.',
@@ -43,19 +43,21 @@ describe('AppComponent', () => {
       'H3:Assistente de Desenvolvimento I',
       'H3:Consultora de Atendimento I e II (SAC)',
       'H2:Missões lançadas.',
-      'H3:PlannerFinanceiro',
-      'H3:MockUp Data API',
+      'H3:Squad Atendimentos — Treinamento Cognitivo',
+      'H3:Cognitivo Treinamento Frontend',
+      'H3:design-system-bmgsdev',
+      'H3:API de estudos para neurodivergentes',
       'H2:Modo firestarter: ligado.',
       'H2:Bora construir algo que brilhe?',
     ]);
 
     expect(el.querySelector('#inicio svg[role="img"]')?.getAttribute('aria-label')).toBe(
-      'Galáxia espiral com nebulosa, estrelas e um sistema planetário com planeta de anéis em tons de dourado, coral, lavanda e aurora'
+      'Galáxia espiral com nebulosa, estrelas e um sistema planetário com planeta de anéis em tons de dourado, coral, lavanda e aurora',
     );
     expect(el.querySelector('section[aria-labelledby="fora"]')).toBeTruthy();
-    expect(el.querySelectorAll('.chip').length).toBe(42);
+    expect(el.querySelectorAll('.chip').length).toBe(50);
     expect(normalize(el.querySelector('.footer__note')?.textContent)).toBe(
-      'Feito com Angular, café e poeira de estrelas · São José dos Campos, SP'
+      'Feito com Angular, café e poeira de estrelas · São José dos Campos, SP',
     );
   });
 
@@ -66,15 +68,17 @@ describe('AppComponent', () => {
     const el = fixture.nativeElement as HTMLElement;
 
     const externalAnchors = Array.from(el.querySelectorAll('a')).filter((a) =>
-      a.getAttribute('href')?.startsWith('https://')
+      a.getAttribute('href')?.startsWith('https://'),
     );
-    expect(externalAnchors.length).toBe(5);
-    expect(
-      el.querySelector('a[href="https://github.com/BrubsMarcelle/PlannerFinanceiro"]')
-    ).toBeTruthy();
-    expect(
-      el.querySelector('a[href="https://github.com/BrubsMarcelle/api-mockup-data"]')
-    ).toBeTruthy();
+    expect(externalAnchors.length).toBe(7);
+    for (const repo of [
+      'squad-atendimentos-treinamento-cognitivo',
+      'cognitivo-treinamento-frontend',
+      'design-system-bmgsdev',
+      'api-estudos-neurodivergentes-programacao',
+    ]) {
+      expect(el.querySelector(`a[href="https://github.com/BrubsMarcelle/${repo}"]`)).toBeTruthy();
+    }
     for (const anchor of externalAnchors) {
       expect(anchor.getAttribute('target')).toBe('_blank');
       expect(anchor.getAttribute('rel')).toBe('noopener noreferrer');
@@ -124,6 +128,6 @@ describe('ProjectsComponent', () => {
     expect(firstImg?.getAttribute('src')).toBe('assets/planner.png');
     expect(firstImg?.classList.contains('projects__img')).toBe(true);
     expect(slots[1].querySelector('img')).toBeNull();
-    expect(slots[1].textContent?.trim()).toBe('Print do MockUp Data API');
+    expect(slots[1].textContent?.trim()).toBe('Print do Cognitivo Treinamento');
   });
 });

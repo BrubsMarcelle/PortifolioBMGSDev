@@ -12,7 +12,7 @@ import { ChatMessage, ChatService } from '../../services/chat.service';
 
 const SUGESTOES = [
   'Quais tecnologias ela usa no dia a dia?',
-  'Conta sobre o projeto PlannerFinanceiro.',
+  'Conta sobre o sistema de check-in gamificado.',
   'Ela serve para uma vaga de Angular pleno?',
   'Como posso falar com ela?',
 ];
