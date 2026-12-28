@@ -1,0 +1,15 @@
+node_modules
+dist
+.angular
+.git
+.github
+.vscode
+.venv
+.env
+**/__pycache__
+.pytest_cache
+api/test_*.py
+coverage
+*.md
+!api/curriculo.md
+portfolio-referencia.html

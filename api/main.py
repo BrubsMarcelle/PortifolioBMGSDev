@@ -2,16 +2,21 @@
 
 Rodar localmente, a partir da raiz do repositório:
     uvicorn api.main:app --reload --port 8000
+
+Em produção (Dockerfile), a mesma aplicação também serve o build do Angular:
+defina STATIC_DIR com a pasta do build e tudo fora de /api vira o site.
 """
 
 import logging
 import os
 import time
 from collections import defaultdict, deque
+from pathlib import Path
 from typing import Literal
 
 from anthropic import APIConnectionError, APIStatusError, AsyncAnthropic
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
 try:
@@ -95,9 +100,18 @@ def obter_cliente() -> AsyncAnthropic:
 
 
 def ip_do_cliente(request: Request) -> str:
+    """IP de quem fez a pergunta, para o limite de requisições.
+
+    Atrás de um proxy (Traefik no Coolify, Vercel), o IP real vem no
+    X-Forwarded-For. Usamos o ÚLTIMO valor da lista, que é o que o nosso proxy
+    acrescentou: os primeiros podem ter sido escritos pelo próprio visitante
+    para fugir do limite.
+    """
     encaminhado = request.headers.get("x-forwarded-for")
     if encaminhado:
-        return encaminhado.split(",")[0].strip()
+        ultimo = encaminhado.split(",")[-1].strip()
+        if ultimo:
+            return ultimo
     return request.client.host if request.client else "desconhecido"
 
 
@@ -138,3 +152,9 @@ async def chat(
 @app.get("/api/health")
 async def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+# Site estático (build do Angular), montado por último para não cobrir /api.
+_static_dir = os.getenv("STATIC_DIR")
+if _static_dir and Path(_static_dir).is_dir():
+    app.mount("/", StaticFiles(directory=_static_dir, html=True), name="site")

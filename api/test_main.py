@@ -84,3 +84,17 @@ def test_sem_chave_configurada_responde_503(http, monkeypatch):
     main.limitador = main.LimitadorPorIp(limite=3, janela=600)
     r = http.post("/api/chat", json={"messages": [{"role": "user", "content": "oi"}]})
     assert r.status_code == 503
+
+
+def test_limite_usa_o_ip_acrescentado_pelo_proxy(http, falso):
+    corpo = {"messages": [{"role": "user", "content": "oi"}]}
+    # o visitante tenta trocar o "primeiro" IP a cada pedido; o proxy acrescenta o real
+    codigos = [
+        http.post(
+            "/api/chat",
+            json=corpo,
+            headers={"x-forwarded-for": f"10.0.0.{i}, 203.0.113.7"},
+        ).status_code
+        for i in range(4)
+    ]
+    assert codigos == [200, 200, 200, 429]
