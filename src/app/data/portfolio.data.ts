@@ -80,9 +80,6 @@ export interface ProjectItem {
   chips: string[];
   githubUrl: string;
   githubLabel: string;
-  placeholderText: string;
-  placeholderBg: string;
-  image?: string;
 }
 
 export interface ProjectsData {
@@ -285,8 +282,6 @@ export const PORTFOLIO_DATA: PortfolioData = {
         chips: ['Python', 'FastAPI', 'MongoDB', 'Docker'],
         githubUrl: 'https://github.com/BrubsMarcelle/squad-atendimentos-treinamento-cognitivo',
         githubLabel: 'Código no GitHub →',
-        placeholderText: 'Print do Squad Atendimentos',
-        placeholderBg: '#3A3F7A',
       },
       {
         title: 'Cognitivo Treinamento Frontend',
@@ -295,8 +290,6 @@ export const PORTFOLIO_DATA: PortfolioData = {
         chips: ['Angular', 'TypeScript', 'RxJS', 'SCSS'],
         githubUrl: 'https://github.com/BrubsMarcelle/cognitivo-treinamento-frontend',
         githubLabel: 'Código no GitHub →',
-        placeholderText: 'Print do Cognitivo Treinamento',
-        placeholderBg: '#2E3A5E',
       },
       {
         title: 'design-system-bmgsdev',
@@ -305,8 +298,6 @@ export const PORTFOLIO_DATA: PortfolioData = {
         chips: ['Angular', 'TypeScript', 'Design system'],
         githubUrl: 'https://github.com/BrubsMarcelle/design-system-bmgsdev',
         githubLabel: 'Código no GitHub →',
-        placeholderText: 'Print do design system',
-        placeholderBg: '#2E3A5E',
       },
       {
         title: 'API de estudos para neurodivergentes',
@@ -315,8 +306,6 @@ export const PORTFOLIO_DATA: PortfolioData = {
         chips: ['API', 'Inclusão', 'Em construção'],
         githubUrl: 'https://github.com/BrubsMarcelle/api-estudos-neurodivergentes-programacao',
         githubLabel: 'Código no GitHub →',
-        placeholderText: 'Print da API de estudos',
-        placeholderBg: '#3A3F7A',
       },
     ],
   },

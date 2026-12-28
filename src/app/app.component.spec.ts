@@ -119,31 +119,18 @@ describe('AppComponent', () => {
 });
 
 describe('ProjectsComponent', () => {
-  it('should render an <img> with object-fit cover class when project.image is provided and placeholder text otherwise', async () => {
+  it('should render the project cards without picture placeholders', async () => {
     await TestBed.configureTestingModule({
       imports: [ProjectsComponent],
     }).compileComponents();
 
     const fixture = TestBed.createComponent(ProjectsComponent);
-    fixture.componentInstance.projects.set({
-      ...PORTFOLIO_DATA.projects,
-      items: [
-        {
-          ...PORTFOLIO_DATA.projects.items[0],
-          image: 'assets/planner.png',
-        },
-        PORTFOLIO_DATA.projects.items[1],
-      ],
-    });
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const slots = (fixture.nativeElement as HTMLElement).querySelectorAll('[data-picture-slot]');
-    const firstImg = slots[0].querySelector('img');
-    expect(firstImg).toBeTruthy();
-    expect(firstImg?.getAttribute('src')).toBe('assets/planner.png');
-    expect(firstImg?.classList.contains('projects__img')).toBe(true);
-    expect(slots[1].querySelector('img')).toBeNull();
-    expect(slots[1].textContent?.trim()).toBe('Print do Cognitivo Treinamento');
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('article').length).toBe(PORTFOLIO_DATA.projects.items.length);
+    expect(el.querySelector('[data-picture-slot]')).toBeNull();
+    expect(el.querySelector('img')).toBeNull();
   });
 });

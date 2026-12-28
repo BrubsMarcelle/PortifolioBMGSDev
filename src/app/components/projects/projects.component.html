@@ -6,21 +6,6 @@
   <div class="projects__grid">
     @for (project of projects().items; track project.title) {
       <article class="card projects__card">
-        <div
-          data-picture-slot
-          class="projects__media"
-          [style.background]="project.placeholderBg"
-        >
-          @if (project.image; as imageSrc) {
-            <img
-              [src]="imageSrc"
-              [alt]="project.placeholderText"
-              class="projects__img"
-            />
-          } @else {
-            {{ project.placeholderText }}
-          }
-        </div>
         <div class="projects__body">
           <h3 class="projects__name">{{ project.title }}</h3>
           <p class="projects__desc">{{ project.description }}</p>
